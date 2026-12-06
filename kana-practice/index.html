@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kana Practice · Your notebook</title>
+<style>
+:root{--ink:#183f36;--muted:#65746c;--paper:#f7f6ef;--line:#dce2d7;--green:#24694e}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}header{max-width:1080px;margin:auto;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:750;letter-spacing:-.5px}.mark{background:var(--ink);color:white;padding:7px 10px;border-radius:9px;margin-right:10px}.tag,.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}main{max-width:850px;margin:48px auto;padding:0 24px 60px}h1{font-size:clamp(34px,6vw,54px);line-height:1.1;letter-spacing:-2px;margin:16px 0}h2{font-size:32px;line-height:1.2;margin:12px 0 28px}p{color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:0 12px 32px #183f3607;margin-top:28px}.row{display:flex;gap:16px;align-items:center;justify-content:space-between}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.options{margin:28px 0}label{display:block;font-size:14px;font-weight:650;margin-bottom:8px}input,select{font:inherit;width:100%;padding:13px 15px;border:1px solid #aabbb0;border-radius:10px;background:white;color:var(--ink)}input:focus,select:focus,button:focus-visible{outline:3px solid #a4cfb5;outline-offset:3px}input[lang=ja]{font-size:24px}button{font:inherit;font-weight:650;cursor:pointer;border:0;border-radius:10px;padding:13px 21px;background:var(--green);color:white}button.secondary{background:#e9eee6;color:var(--ink)}button.link{padding:5px;background:none;color:var(--muted);text-decoration:underline;font-size:13px}button:disabled{opacity:.5;cursor:default}.small{font-size:13px}.pill{padding:5px 10px;border-radius:20px;background:#edf3eb;font-size:12px}.progress{height:6px;border-radius:8px;background:#e1e7dc;overflow:hidden;margin:18px 0 30px}.progress div{height:100%;background:var(--green);transition:width .2s}.prompt{font-size:clamp(29px,5vw,44px);letter-spacing:-1px;margin:12px 0 30px;line-height:1.2}.answer{background:#eff6ed;padding:20px;border-radius:12px;margin:24px 0}.answer.wrong{background:#fff3e6}.jp{font-size:32px;color:var(--ink)}.status{font-weight:700;margin-bottom:8px}.actions{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:26px}details{margin-top:24px;color:var(--muted);font-size:13px}summary{cursor:pointer}.stat{font-size:40px;font-weight:750;line-height:1.3}.review{padding:16px 0;border-bottom:1px solid var(--line)}.review p{margin:3px 0}footer{text-align:center;font-size:12px;color:var(--muted);padding:20px}[hidden]{display:none!important}@media(max-width:560px){main{margin-top:28px}.grid{grid-template-columns:1fr}.card{padding:22px}header{padding:20px}.tag{display:none}.actions{flex-wrap:wrap}}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{white-space:nowrap}.metric{padding:16px;background:#eff6ed;border-radius:12px}.metric strong{font-size:24px}.metric p{margin:4px 0}#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}</style></head><body><header><div class="brand"><span class="mark">あ</span>Kana Practice</div><span class="tag">Your words. Your pace.</span></header><main><nav class="mode-tabs" aria-label="Practice mode"><button id="writingTab" aria-pressed="true">✎ Writing</button><button id="oralTab" class="secondary" aria-pressed="false">♫ Oral test</button></nav><div id="writingPanel">
+<section id="home"><div class="eyebrow">From Japanese notes.</div><h1>A little practice.<br>A stronger memory.</h1><p>Read the English. Write the Japanese on paper.<br>Type romaji if you like, then reveal both answers.</p><div class="card"><div class="row"><strong>Your complete word bank</strong><span class="pill">331 entries</span></div><div class="grid options"><div><label for="script">What would you like to practise?</label><select id="script"><option value="all">Everything · 331</option><option value="hiragana">Hiragana · 214</option><option value="katakana">Katakana · 117</option><option value="notes">Original notes · 161</option><option value="fruits">Fruits · 13</option><option value="food">Food · 13</option><option value="cities">Cities · 22</option><option value="places">States / Countries · 19</option><option value="numbers">Numbers · 62</option><option value="currency">Yen amounts · 9</option><option value="counters">Counters · 19</option><option value="ages">Ages · 12</option><option value="grammar">Particles & questions · 7</option></select></div><div><label for="length">Test length</label><select id="length"><option value="all">Full test</option><option value="10">10 words</option><option value="25">25 words</option><option value="50">50 words</option></select></div></div><button id="start" type="button">Start practice</button><button id="resume" class="secondary" hidden>Resume saved test</button><p class="small">Shuffled each time. Progress saves in this browser when storage is available.</p></div><p><button id="dashboardButton" class="secondary" type="button">Learning dashboard</button></p><p id="storageNote" class="small" role="status">History is saved in this browser only. Export CSV to keep a backup.</p><details><summary>How paper practice works</summary><p>Write the Japanese on your paper. Romaji typing is optional. Press Done to see both Japanese and romaji, then compare with your paper. Use Listen or Slow to hear the Japanese. Mark your paper answer correct or needing practice, or simply move to the next word.</p><p>Typed romaji accepts long vowels such as otousan / otōsan and keeki / kēki. Blank romaji is not counted as wrong.</p></details><noscript><p>This preview cannot run the practice. Open index.html in Chrome or Edge, or use Open practice.cmd from the downloaded folder.</p></noscript></section>
+<section id="test" hidden><div class="row"><span id="position" class="small"></span><button class="link" id="homeButton">Save & return home</button></div><div class="progress"><div id="bar"></div></div><div class="card"><div class="row"><span class="eyebrow">Translate into Japanese</span><span class="pill" id="scriptBadge"></span></div><h2 class="prompt" id="prompt"></h2><form id="form"><p>✎ Write your Japanese answer on paper.</p><label for="romaji">Romaji (optional)</label><input id="romaji" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type romaji, or leave blank"><div id="feedback" class="answer" aria-live="polite" hidden></div><div id="selfcheck" hidden><p class="small">How was your Japanese answer on paper?</p><button type="button" id="correct" class="secondary">I got it right</button> <button type="button" id="missed" class="secondary">Needs practice</button><p id="selfstatus" class="small" aria-live="polite"></p></div><div class="actions"><span class="small" id="score"></span><button type="submit" id="done">Done — show answer</button><button type="button" id="next" hidden>Next word</button></div></form></div><p class="small">Take your time. Answers stay visible until you press Next.</p></section>
+<section id="results" hidden><div class="eyebrow">Practice complete</div><h1>You showed up.<br>That’s progress.</h1><div class="card"><div class="grid"><div><div class="stat" id="totalScore"></div><span>Paper answers marked correct</span></div><div><div id="breakdown"></div><p class="small">Paper answers are self-marked. Unmarked answers are not scored.</p></div></div><div class="actions"><button id="retry">Practise missed words</button><button class="secondary" id="restart">New test</button></div></div><p><button id="resultDashboard" class="secondary">View learning dashboard</button></p><h2 style="margin-top:32px">Your review</h2><div id="review"></div></section>
+<section id="analytics" hidden><div class="row"><span class="eyebrow">Learning analytics</span><button id="analyticsHome" class="link">Back to practice</button></div><h1>See what’s sticking.</h1><p>Paper results are self-marked. Romaji is checked automatically. Blank and unmarked answers are excluded from accuracy.</p><div class="actions"><button id="exportCsv">Export history CSV</button><button id="reviseRecommended" class="secondary">Practise up to 15 hardest words</button></div><p id="emptyHistory">No history yet. Reveal an answer in a new practice session to begin tracking. Previous sessions cannot be reconstructed.</p><div id="stats" class="card"></div><div class="card"><h2>Progress by day</h2><div id="daily"></div></div><div class="card"><h2>Category comparison</h2><p class="small">Categories overlap, so these attempt counts should not be added together.</p><div id="categories"></div></div><div class="card"><h2>Words to revisit</h2><p class="small">Ranked by missed attempts. An attempt counts once if either answer is wrong. Words practised more often can have more misses.</p><div id="hardest"></div></div><p class="small">Time to reveal includes writing and thinking while the question tab is visible, not pure memory speed. It pauses when you leave the test or hide the tab. Dates use your device’s local timezone. Data stays in this browser and does not sync between devices.</p></section></div><style>
+.mode-tabs{display:flex;gap:10px;margin-bottom:36px;padding:7px;background:#e3ebe2;border-radius:16px;width:fit-content}.mode-tabs button{min-width:130px}.oral-toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:end}.oral-toolbar>div{flex:1;min-width:150px}.oral-toolbar button{min-height:50px}.oral-listen{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.oral-listen button{min-height:48px}.oral-hidden{padding:32px 20px;text-align:center;background:#f0f4ee;border:1px dashed #9eafa1;border-radius:14px}.oral-hidden strong{display:block;font-size:24px}.oral-copy{padding:20px;background:#f1f5ee;border-radius:14px;margin:16px 0}.oral-copy p{margin:8px 0}.oral-copy .jp{font-size:26px;line-height:1.65}.oral-copy .romaji{font-size:18px;color:var(--ink)}.oral-help{font-size:16px}.oral-help p{padding:8px 0}.oral-topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.oral-status{min-height:26px;font-size:14px}.oral-hint-controls{display:flex;gap:10px;flex-wrap:wrap}.oral-hint-controls button{font-size:14px}.oral-reveal{width:100%;margin-top:24px}.oral-summary{text-align:center;padding:24px}.oral-summary strong{font-size:30px}#oralPanel h1{font-size:clamp(32px,5vw,48px)}#oralPanel select{appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23183f36' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}.oral-progress{margin:16px 0}.oral-check{display:flex;gap:8px;flex-wrap:wrap}.oral-check button[aria-pressed=true]{box-shadow:0 0 0 3px #24694e inset;background:#d3e7d4}@media(max-width:560px){.mode-tabs{width:100%}.mode-tabs button{flex:1;min-width:0}.oral-copy{padding:16px}.oral-toolbar{align-items:stretch}}
+</style>
+<section id="oralPanel" hidden>
+<div class="eyebrow">Listen · Speak · Reveal</div><h1>Your own oral rehearsal.</h1><p>Listen to the question. Answer aloud at your own pace.<br>Reveal the model answer when you’re ready to compare.</p>
+<div class="card"><div class="oral-toolbar"><div><label for="oralCategory">Practise</label><select id="oralCategory"><option value="all">All questions · 33</option><option value="self">About me · 14</option><option value="family">Family · 19</option></select></div><div><label for="oralOrder">Question order</label><select id="oralOrder"><option value="ordered">In order</option><option value="shuffle">Shuffle</option></select></div><div><label for="oralRate">Audio speed</label><select id="oralRate"><option value="0.85">Comfortable</option><option value="0.65">Slow</option><option value="1">Normal</option></select></div><button id="oralStart">Start oral practice</button></div><p class="small">Speak to yourself—no microphone or recording needed. Audio uses your browser’s Japanese voice.</p><p id="oralAudioStatus" role="status" class="oral-status"></p></div>
+<div id="oralSession" class="card" hidden>
+<div class="oral-topline"><strong id="oralPosition"></strong><span id="oralCategoryLabel" class="pill"></span></div><div class="progress oral-progress"><div id="oralProgress"></div></div>
+<div class="oral-hidden"><strong>Listen first.</strong><span>Try answering before revealing any hints.</span></div>
+<div class="oral-listen"><button id="oralPlay">Play question</button><button id="oralSlow" class="secondary">Play slowly</button></div>
+<div class="oral-hint-controls"><button id="oralShowJapanese" class="secondary" aria-expanded="false" aria-controls="oralQuestionJapanese">Show Japanese & romaji</button><button id="oralShowMeaning" class="secondary" aria-expanded="false" aria-controls="oralQuestionMeaning">Show English meaning</button></div>
+<div id="oralQuestionJapanese" class="oral-copy" hidden><p id="oralQ" class="jp" lang="ja"></p><p id="oralQR" class="romaji"></p></div><p id="oralQuestionMeaning" class="oral-copy" hidden></p>
+<button id="oralReveal" class="oral-reveal" aria-expanded="false" aria-controls="oralAnswer">I’m done — show answer</button>
+<div id="oralAnswer" class="oral-copy" hidden><strong>Model answer</strong><p id="oralA" class="jp" lang="ja"></p><p id="oralAR" class="romaji"></p><p id="oralAE"></p><div class="oral-listen"><button id="oralPlayAnswer">Listen to answer</button><button id="oralSlowAnswer" class="secondary">Listen slowly</button></div><p>How did you do? This is your own assessment.</p><div class="oral-check"><button id="oralGood" class="secondary" aria-pressed="false">Got it</button><button id="oralAgain" class="secondary" aria-pressed="false">Practise again</button></div></div>
+<div class="actions"><button id="oralPrevious" class="secondary">Previous</button><button id="oralNext">Next question</button></div>
+</div>
+<div id="oralComplete" class="card oral-summary" hidden><strong>Practice complete.</strong><p id="oralSummary"></p><div class="oral-listen"><button id="oralRetry">Retry marked questions</button><button id="oralRestart" class="secondary">Start another round</button></div></div>
+<details class="oral-help"><summary>Useful phrases when you get stuck</summary><p><strong>Sumimasen. Mō ichido onegaishimasu.</strong><br>Sorry. Please say it again.</p><p><strong>Sumimasen, mō sukoshi yukkuri onegaishimasu.</strong><br>Sorry, a little more slowly, please.</p><p><strong>“[Word]” wa eigo de nan desu ka?</strong><br>What is “[word]” in English?</p><p><strong>“[Word]” wa “[meaning]” to iu imi desu ka?</strong><br>Does “[word]” mean “[meaning]”?</p><p><strong>Wakarimashita. Arigatō gozaimasu.</strong><br>I understand. Thank you.</p></details>
+</section>
+</main><footer>Made from KesheArasu Japanese notes. · No account needed</footer>
+<script>
+(()=>{
+const WORDS=[{"id": 0, "english": "Hand", "japanese": "て", "romaji": ["te"], "categories": ["notes"], "script": "hiragana"}, {"id": 1, "english": "Eye", "japanese": "め", "romaji": ["me"], "categories": ["notes"], "script": "hiragana"}, {"id": 2, "english": "Face", "japanese": "かお", "romaji": ["kao"], "categories": ["notes"], "script": "hiragana"}, {"id": 3, "english": "Morning", "japanese": "あさ", "romaji": ["asa"], "categories": ["notes"], "script": "hiragana"}, {"id": 4, "english": "Night", "japanese": "よる", "romaji": ["yoru"], "categories": ["notes"], "script": "hiragana"}, {"id": 5, "english": "Town", "japanese": "まち", "romaji": ["machi"], "categories": ["notes"], "script": "hiragana"}, {"id": 6, "english": "Shop", "japanese": "みせ", "romaji": ["mise"], "categories": ["notes"], "script": "hiragana"}, {"id": 7, "english": "Tree", "japanese": "き", "romaji": ["ki"], "categories": ["notes"], "script": "hiragana"}, {"id": 8, "english": "Flower", "japanese": "はな", "romaji": ["hana"], "categories": ["notes"], "script": "hiragana"}, {"id": 9, "english": "Garden", "japanese": "にわ", "romaji": ["niwa"], "categories": ["notes"], "script": "hiragana"}, {"id": 10, "english": "Tiger", "japanese": "とら", "romaji": ["tora"], "categories": ["notes"], "script": "hiragana"}, {"id": 11, "english": "Dog", "japanese": "いぬ", "romaji": ["inu"], "categories": ["notes"], "script": "hiragana"}, {"id": 12, "english": "Cat", "japanese": "ねこ", "romaji": ["neko"], "categories": ["notes"], "script": "hiragana"}, {"id": 13, "english": "Smoke", "japanese": "けむり", "romaji": ["kemuri"], "categories": ["notes"], "script": "hiragana"}, {"id": 14, "english": "Fire", "japanese": "ひ", "romaji": ["hi"], "categories": ["notes"], "script": "hiragana"}, {"id": 15, "english": "Song", "japanese": "うた", "romaji": ["uta"], "categories": ["notes"], "script": "hiragana"}, {"id": 16, "english": "Picture", "japanese": "え", "romaji": ["e"], "categories": ["notes"], "script": "hiragana"}, {"id": 17, "english": "Book", "japanese": "ほん", "romaji": ["hon"], "categories": ["notes"], "script": "hiragana"}, {"id": 18, "english": "Room", "japanese": "へや", "romaji": ["heya"], "categories": ["notes"], "script": "hiragana"}, {"id": 19, "english": "Shoes", "japanese": "くつ", "romaji": ["kutsu"], "categories": ["notes"], "script": "hiragana"}, {"id": 20, "english": "That", "japanese": "それ", "romaji": ["sore"], "categories": ["notes"], "script": "hiragana"}, {"id": 21, "english": "Thing", "japanese": "もの", "romaji": ["mono"], "categories": ["notes"], "script": "hiragana"}, {"id": 22, "english": "Sushi", "japanese": "すし", "romaji": ["sushi"], "categories": ["notes"], "script": "hiragana"}, {"id": 23, "english": "Hot water", "japanese": "ゆ", "romaji": ["yu"], "categories": ["notes"], "script": "hiragana"}, {"id": 24, "english": "Bath", "japanese": "ふろ", "romaji": ["furo"], "categories": ["notes"], "script": "hiragana"}, {"id": 25, "english": "Object particle (pronounced o)", "japanese": "を", "romaji": ["o", "wo"], "categories": ["notes"], "script": "hiragana"}, {"id": 26, "english": "Shrimp", "japanese": "えび", "romaji": ["ebi"], "categories": ["notes"], "script": "hiragana"}, {"id": 27, "english": "Tobacco", "japanese": "たばこ", "romaji": ["tabako"], "categories": ["notes"], "script": "hiragana"}, {"id": 28, "english": "Tray", "japanese": "おぼん", "romaji": ["obon"], "categories": ["notes"], "script": "hiragana"}, {"id": 29, "english": "Newspaper", "japanese": "しんぶん", "romaji": ["shinbun", "shimbun"], "categories": ["notes"], "script": "hiragana"}, {"id": 30, "english": "Food", "japanese": "たべもの", "romaji": ["tabemono"], "categories": ["notes"], "script": "hiragana"}, {"id": 31, "english": "Window", "japanese": "まど", "romaji": ["mado"], "categories": ["notes"], "script": "hiragana"}, {"id": 32, "english": "Phone", "japanese": "でんわ", "romaji": ["denwa"], "categories": ["notes"], "script": "hiragana"}, {"id": 33, "english": "University", "japanese": "だいがく", "romaji": ["daigaku"], "categories": ["notes"], "script": "hiragana"}, {"id": 34, "english": "Key", "japanese": "かぎ", "romaji": ["kagi"], "categories": ["notes"], "script": "hiragana"}, {"id": 35, "english": "Furniture", "japanese": "かぐ", "romaji": ["kagu"], "categories": ["notes"], "script": "hiragana"}, {"id": 36, "english": "Beard", "japanese": "ひげ", "romaji": ["hige"], "categories": ["notes"], "script": "hiragana"}, {"id": 37, "english": "Apple", "japanese": "りんご", "romaji": ["ringo"], "categories": ["notes"], "script": "hiragana"}, {"id": 38, "english": "Wind / a cold", "japanese": "かぜ", "romaji": ["kaze"], "categories": ["notes"], "script": "hiragana"}, {"id": 39, "english": "Family", "japanese": "かぞく", "romaji": ["kazoku"], "categories": ["notes"], "script": "hiragana"}, {"id": 40, "english": "Ashtray", "japanese": "はいざら", "romaji": ["haizara"], "categories": ["notes"], "script": "hiragana"}, {"id": 41, "english": "Water", "japanese": "みず", "romaji": ["mizu"], "categories": ["notes"], "script": "hiragana"}, {"id": 42, "english": "Mount Fuji", "japanese": "ふじさん", "romaji": ["fujisan"], "categories": ["notes"], "script": "hiragana"}, {"id": 43, "english": "Signal (radio / electromagnetic)", "japanese": "でんぱ", "romaji": ["denpa"], "categories": ["notes"], "script": "hiragana"}, {"id": 44, "english": "A walk / stroll", "japanese": "さんぽ", "romaji": ["sanpo", "sampo"], "categories": ["notes"], "script": "hiragana"}, {"id": 45, "english": "Tempura", "japanese": "てんぷら", "romaji": ["tenpura", "tempura"], "categories": ["notes"], "script": "hiragana"}, {"id": 46, "english": "Pencil", "japanese": "えんぴつ", "romaji": ["enpitsu", "empitsu"], "categories": ["notes"], "script": "hiragana"}, {"id": 47, "english": "Mother", "japanese": "おかあさん", "romaji": ["okaasan", "okāsan"], "categories": ["notes"], "script": "hiragana"}, {"id": 48, "english": "Grandmother", "japanese": "おばあさん", "romaji": ["obaasan", "obāsan"], "categories": ["notes"], "script": "hiragana"}, {"id": 49, "english": "Grandfather", "japanese": "おじいさん", "romaji": ["ojiisan", "ojīsan"], "categories": ["notes"], "script": "hiragana"}, {"id": 50, "english": "Older brother", "japanese": "おにいさん", "romaji": ["oniisan", "onīsan"], "categories": ["notes"], "script": "hiragana"}, {"id": 51, "english": "Movie", "japanese": "えいが", "romaji": ["eiga"], "categories": ["notes"], "script": "hiragana"}, {"id": 52, "english": "Business / name card", "japanese": "めいし", "romaji": ["meishi"], "categories": ["notes"], "script": "hiragana"}, {"id": 53, "english": "Clock", "japanese": "とけい", "romaji": ["tokei"], "categories": ["notes"], "script": "hiragana"}, {"id": 54, "english": "Teacher", "japanese": "せんせい", "romaji": ["sensei"], "categories": ["notes"], "script": "hiragana"}, {"id": 55, "english": "Older sister", "japanese": "おねえさん", "romaji": ["oneesan", "onēsan"], "categories": ["notes"], "script": "hiragana"}, {"id": 56, "english": "Amusement park", "japanese": "ゆうえんち", "romaji": ["yuuenchi", "yūenchi"], "categories": ["notes"], "script": "hiragana"}, {"id": 57, "english": "Electric fan", "japanese": "せんぷうき", "romaji": ["senpuuki", "senpūki"], "categories": ["notes"], "script": "hiragana"}, {"id": 58, "english": "Yesterday", "japanese": "きのう", "romaji": ["kinou", "kinō"], "categories": ["notes"], "script": "hiragana"}, {"id": 59, "english": "Father", "japanese": "おとうさん", "romaji": ["otousan", "otōsan"], "categories": ["notes"], "script": "hiragana"}, {"id": 60, "english": "Hat", "japanese": "ぼうし", "romaji": ["boushi", "bōshi"], "categories": ["notes"], "script": "hiragana"}, {"id": 61, "english": "Tenth of the month / ten days", "japanese": "とおか", "romaji": ["tooka", "tōka"], "categories": ["notes"], "script": "hiragana"}, {"id": 62, "english": "Doctor", "japanese": "いしゃ", "romaji": ["isha"], "categories": ["notes"], "script": "hiragana"}, {"id": 63, "english": "Potato", "japanese": "じゃがいも", "romaji": ["jagaimo"], "categories": ["notes"], "script": "hiragana"}, {"id": 64, "english": "Customer", "japanese": "きゃく", "romaji": ["kyaku"], "categories": ["notes"], "script": "hiragana"}, {"id": 65, "english": "Reverse", "japanese": "ぎゃく", "romaji": ["gyaku"], "categories": ["notes"], "script": "hiragana"}, {"id": 66, "english": "Rice bowl", "japanese": "ちゃわん", "romaji": ["chawan"], "categories": ["notes"], "script": "hiragana"}, {"id": 67, "english": "One hundred", "japanese": "ひゃく", "romaji": ["hyaku"], "categories": ["notes", "numbers"], "script": "hiragana"}, {"id": 68, "english": "Three hundred", "japanese": "さんびゃく", "romaji": ["sanbyaku"], "categories": ["notes", "numbers"], "script": "hiragana"}, {"id": 69, "english": "Housewife", "japanese": "しゅふ", "romaji": ["shufu"], "categories": ["notes"], "script": "hiragana"}, {"id": 70, "english": "Ten", "japanese": "じゅう", "romaji": ["juu", "jū"], "categories": ["notes", "numbers"], "script": "hiragana"}, {"id": 71, "english": "Cucumber", "japanese": "きゅうり", "romaji": ["kyuuri", "kyūri"], "categories": ["notes"], "script": "hiragana"}, {"id": 72, "english": "Milk", "japanese": "ぎゅうにゅう", "romaji": ["gyuunyuu", "gyūnyū"], "categories": ["notes"], "script": "hiragana"}, {"id": 73, "english": "China", "japanese": "ちゅうごく", "romaji": ["chuugoku", "chūgoku"], "categories": ["notes"], "script": "hiragana"}, {"id": 74, "english": "Studying abroad", "japanese": "りゅうがく", "romaji": ["ryuugaku", "ryūgaku"], "categories": ["notes"], "script": "hiragana"}, {"id": 75, "english": "Dictionary", "japanese": "じしょ", "romaji": ["jisho"], "categories": ["notes"], "script": "hiragana"}, {"id": 76, "english": "Factory", "japanese": "こうじょう", "romaji": ["koujou", "kōjō"], "categories": ["notes"], "script": "hiragana"}, {"id": 77, "english": "Last year", "japanese": "きょねん", "romaji": ["kyonen"], "categories": ["notes"], "script": "hiragana"}, {"id": 78, "english": "Doll", "japanese": "にんぎょう", "romaji": ["ningyou", "ningyō"], "categories": ["notes"], "script": "hiragana"}, {"id": 79, "english": "Company president", "japanese": "しゃちょう", "romaji": ["shachou", "shachō"], "categories": ["notes"], "script": "hiragana"}, {"id": 80, "english": "Travel", "japanese": "りょこう", "romaji": ["ryokou", "ryokō"], "categories": ["notes"], "script": "hiragana"}, {"id": 81, "english": "Hospital", "japanese": "びょういん", "romaji": ["byouin", "byōin"], "categories": ["notes"], "script": "hiragana"}, {"id": 82, "english": "Fourth of the month / four days", "japanese": "よっか", "romaji": ["yokka"], "categories": ["notes"], "script": "hiragana"}, {"id": 83, "english": "Diary", "japanese": "にっき", "romaji": ["nikki"], "categories": ["notes"], "script": "hiragana"}, {"id": 84, "english": "Soap", "japanese": "せっけん", "romaji": ["sekken"], "categories": ["notes"], "script": "hiragana"}, {"id": 85, "english": "School", "japanese": "がっこう", "romaji": ["gakkou", "gakkō"], "categories": ["notes"], "script": "hiragana"}, {"id": 86, "english": "Stamp", "japanese": "きって", "romaji": ["kitte"], "categories": ["notes"], "script": "hiragana"}, {"id": 87, "english": "Ticket", "japanese": "きっぷ", "romaji": ["kippu"], "categories": ["notes"], "script": "hiragana"}, {"id": 88, "english": "Café", "japanese": "きっさてん", "romaji": ["kissaten"], "categories": ["notes"], "script": "hiragana"}, {"id": 89, "english": "Magazine", "japanese": "ざっし", "romaji": ["zasshi"], "categories": ["notes"], "script": "hiragana"}, {"id": 90, "english": "Rabbit", "japanese": "うさぎ", "romaji": ["usagi"], "categories": ["notes"], "script": "hiragana"}, {"id": 91, "english": "Fish", "japanese": "さかな", "romaji": ["sakana"], "categories": ["notes"], "script": "hiragana"}, {"id": 92, "english": "Beauty salon", "japanese": "びよういん", "romaji": ["biyouin", "biyōin"], "categories": ["notes"], "script": "hiragana"}, {"id": 93, "english": "Name", "japanese": "なまえ", "romaji": ["namae"], "categories": ["notes"], "script": "hiragana"}, {"id": 94, "english": "Car", "japanese": "くるま", "romaji": ["kuruma"], "categories": ["notes"], "script": "hiragana"}, {"id": 95, "english": "One thousand", "japanese": "せん", "romaji": ["sen"], "categories": ["notes", "numbers"], "script": "hiragana"}, {"id": 96, "english": "Head", "japanese": "あたま", "romaji": ["atama"], "categories": ["notes"], "script": "hiragana"}, {"id": 97, "english": "Noon", "japanese": "ひる", "romaji": ["hiru"], "categories": ["notes"], "script": "hiragana"}, {"id": 98, "english": "Tomorrow", "japanese": "あした", "romaji": ["ashita"], "categories": ["notes"], "script": "hiragana"}, {"id": 99, "english": "Today", "japanese": "きょう", "romaji": ["kyou", "kyō"], "categories": ["notes"], "script": "hiragana"}, {"id": 100, "english": "International student", "japanese": "りゅうがくせい", "romaji": ["ryuugakusei", "ryūgakusei"], "categories": ["notes"], "script": "hiragana"}, {"id": 101, "english": "We / us", "japanese": "わたしたち", "romaji": ["watashitachi"], "categories": ["notes"], "script": "hiragana"}, {"id": 102, "english": "Student", "japanese": "がくせい", "romaji": ["gakusei"], "categories": ["notes"], "script": "hiragana"}, {"id": 103, "english": "Socks", "japanese": "くつした", "romaji": ["kutsushita"], "categories": ["notes"], "script": "hiragana"}, {"id": 104, "english": "Company", "japanese": "かいしゃ", "romaji": ["kaisha"], "categories": ["notes"], "script": "hiragana"}, {"id": 105, "english": "Library", "japanese": "としょかん", "romaji": ["toshokan"], "categories": ["notes"], "script": "hiragana"}, {"id": 106, "english": "Kitchen", "japanese": "だいどころ", "romaji": ["daidokoro"], "categories": ["notes"], "script": "hiragana"}, {"id": 107, "english": "Drinks", "japanese": "のみもの", "romaji": ["nomimono"], "categories": ["notes"], "script": "hiragana"}, {"id": 108, "english": "Younger sister", "japanese": "いもうと", "romaji": ["imouto", "imōto"], "categories": ["notes"], "script": "hiragana"}, {"id": 109, "english": "Memo", "japanese": "メモ", "romaji": ["memo"], "categories": ["notes"], "script": "katakana"}, {"id": 110, "english": "Chili", "japanese": "チリ", "romaji": ["chiri"], "categories": ["notes"], "script": "katakana"}, {"id": 111, "english": "Tuna", "japanese": "ツナ", "romaji": ["tsuna"], "categories": ["notes"], "script": "katakana"}, {"id": 112, "english": "Notebook", "japanese": "ノート", "romaji": ["nooto", "nōto"], "categories": ["notes"], "script": "katakana"}, {"id": 113, "english": "Sauce", "japanese": "ソース", "romaji": ["soosu", "sōsu"], "categories": ["notes"], "script": "katakana"}, {"id": 114, "english": "Cake", "japanese": "ケーキ", "romaji": ["keeki", "kēki"], "categories": ["notes"], "script": "katakana"}, {"id": 115, "english": "Owner", "japanese": "オーナー", "romaji": ["oonaa", "ōnā"], "categories": ["notes"], "script": "katakana"}, {"id": 116, "english": "Hero", "japanese": "ヒーロー", "romaji": ["hiiroo", "hīrō"], "categories": ["notes"], "script": "katakana"}, {"id": 117, "english": "Seminar", "japanese": "セミナー", "romaji": ["seminaa", "seminā"], "categories": ["notes"], "script": "katakana"}, {"id": 118, "english": "Taxi", "japanese": "タクシー", "romaji": ["takushii", "takushī"], "categories": ["notes"], "script": "katakana"}, {"id": 119, "english": "Canoe", "japanese": "カヌー", "romaji": ["kanuu", "kanū"], "categories": ["notes"], "script": "katakana"}, {"id": 120, "english": "Knife", "japanese": "ナイフ", "romaji": ["naifu"], "categories": ["notes"], "script": "katakana"}, {"id": 121, "english": "Tire", "japanese": "タイヤ", "romaji": ["taiya"], "categories": ["notes"], "script": "katakana"}, {"id": 122, "english": "Wine", "japanese": "ワイン", "romaji": ["wain"], "categories": ["notes"], "script": "katakana"}, {"id": 123, "english": "Hotel", "japanese": "ホテル", "romaji": ["hoteru"], "categories": ["notes"], "script": "katakana"}, {"id": 124, "english": "Necktie", "japanese": "ネクタイ", "romaji": ["nekutai"], "categories": ["notes"], "script": "katakana"}, {"id": 125, "english": "Air conditioner", "japanese": "エアコン", "romaji": ["eakon"], "categories": ["notes"], "script": "katakana"}, {"id": 126, "english": "Crayon", "japanese": "クレヨン", "romaji": ["kureyon"], "categories": ["notes"], "script": "katakana"}, {"id": 127, "english": "Handsome", "japanese": "ハンサム", "romaji": ["hansamu"], "categories": ["notes"], "script": "katakana"}, {"id": 128, "english": "Uniform", "japanese": "ユニホーム", "romaji": ["yunihoomu", "yunihōmu"], "categories": ["notes"], "script": "katakana"}, {"id": 129, "english": "Ultraman", "japanese": "ウルトラマン", "romaji": ["urutoraman"], "categories": ["notes"], "script": "katakana"}, {"id": 130, "english": "Zero", "japanese": "ゼロ", "romaji": ["zero"], "categories": ["notes", "numbers"], "script": "katakana"}, {"id": 131, "english": "Gas", "japanese": "ガス", "romaji": ["gasu"], "categories": ["notes"], "script": "katakana"}, {"id": 132, "english": "Guitar", "japanese": "ギター", "romaji": ["gitaa", "gitā"], "categories": ["notes"], "script": "katakana"}, {"id": 133, "english": "Game", "japanese": "ゲーム", "romaji": ["geemu", "gēmu"], "categories": ["notes"], "script": "katakana"}, {"id": 134, "english": "Golf", "japanese": "ゴルフ", "romaji": ["gorufu"], "categories": ["notes"], "script": "katakana"}, {"id": 135, "english": "Quiz", "japanese": "クイズ", "romaji": ["kuizu"], "categories": ["notes"], "script": "katakana"}, {"id": 136, "english": "Salad", "japanese": "サラダ", "romaji": ["sarada"], "categories": ["notes"], "script": "katakana"}, {"id": 137, "english": "Card", "japanese": "カード", "romaji": ["kaado", "kādo"], "categories": ["notes"], "script": "katakana"}, {"id": 138, "english": "Bike", "japanese": "バイク", "romaji": ["baiku"], "categories": ["notes"], "script": "katakana"}, {"id": 139, "english": "Copy", "japanese": "コピー", "romaji": ["kopii", "kopī"], "categories": ["notes"], "script": "katakana"}, {"id": 140, "english": "Video", "japanese": "ビデオ", "romaji": ["bideo"], "categories": ["notes"], "script": "katakana"}, {"id": 141, "english": "Group", "japanese": "グループ", "romaji": ["guruupu", "gurūpu"], "categories": ["notes"], "script": "katakana"}, {"id": 142, "english": "Resort", "japanese": "リゾート", "romaji": ["rizooto", "rizōto"], "categories": ["notes"], "script": "katakana"}, {"id": 143, "english": "Design", "japanese": "デザイン", "romaji": ["dezain"], "categories": ["notes"], "script": "katakana"}, {"id": 144, "english": "Table", "japanese": "テーブル", "romaji": ["teeburu", "tēburu"], "categories": ["notes"], "script": "katakana"}, {"id": 145, "english": "Report", "japanese": "レポート", "romaji": ["repooto", "repōto"], "categories": ["notes"], "script": "katakana"}, {"id": 146, "english": "Personal computer", "japanese": "パソコン", "romaji": ["pasokon"], "categories": ["notes"], "script": "katakana"}, {"id": 147, "english": "Radio", "japanese": "ラジオ", "romaji": ["rajio"], "categories": ["notes"], "script": "katakana"}, {"id": 148, "english": "Bed", "japanese": "ベッド", "romaji": ["beddo"], "categories": ["notes"], "script": "katakana"}, {"id": 149, "english": "Ballpoint pen", "japanese": "ボールペン", "romaji": ["boorupen", "bōrupen"], "categories": ["notes"], "script": "katakana"}, {"id": 150, "english": "Campus", "japanese": "キャンパス", "romaji": ["kyanpasu"], "categories": ["notes"], "script": "katakana"}, {"id": 151, "english": "Shirt", "japanese": "シャツ", "romaji": ["shatsu"], "categories": ["notes"], "script": "katakana"}, {"id": 152, "english": "Jungle", "japanese": "ジャングル", "romaji": ["janguru"], "categories": ["notes"], "script": "katakana"}, {"id": 153, "english": "News", "japanese": "ニュース", "romaji": ["nyuusu", "nyūsu"], "categories": ["notes"], "script": "katakana"}, {"id": 154, "english": "Juice", "japanese": "ジュース", "romaji": ["juusu", "jūsu"], "categories": ["notes"], "script": "katakana"}, {"id": 155, "english": "Pewter", "japanese": "ピューター", "romaji": ["pyuutaa", "pyūtā"], "categories": ["notes"], "script": "katakana"}, {"id": 156, "english": "Chocolate", "japanese": "チョコレート", "romaji": ["chokoreeto", "chokorēto"], "categories": ["notes"], "script": "katakana"}, {"id": 157, "english": "Jogging", "japanese": "ジョギング", "romaji": ["jogingu"], "categories": ["notes"], "script": "katakana"}, {"id": 158, "english": "Badminton", "japanese": "バドミントン", "romaji": ["badominton"], "categories": ["notes"], "script": "katakana"}, {"id": 159, "english": "Dance", "japanese": "ダンス", "romaji": ["dansu"], "categories": ["notes"], "script": "katakana"}, {"id": 160, "english": "Basketball", "japanese": "バスケットボール", "romaji": ["basukettobooru", "basukettobōru"], "categories": ["notes"], "script": "katakana"}, {"id": 161, "english": "Durian", "japanese": "ドリアン", "romaji": ["dorian"], "categories": ["fruits"], "script": "katakana"}, {"id": 162, "english": "Rambutan", "japanese": "ランブタン", "romaji": ["ranbutan", "rambutan"], "categories": ["fruits"], "script": "katakana"}, {"id": 163, "english": "Mango", "japanese": "マンゴー", "romaji": ["mangoo", "mangō"], "categories": ["fruits"], "script": "katakana"}, {"id": 164, "english": "Lychee", "japanese": "ライチ", "romaji": ["raichi"], "categories": ["fruits"], "script": "katakana"}, {"id": 165, "english": "Papaya", "japanese": "パパイヤ", "romaji": ["papaiya"], "categories": ["fruits"], "script": "katakana"}, {"id": 166, "english": "Mangosteen", "japanese": "マンゴスチン", "romaji": ["mangosuchin"], "categories": ["fruits"], "script": "katakana"}, {"id": 167, "english": "Melon", "japanese": "メロン", "romaji": ["meron"], "categories": ["fruits"], "script": "katakana"}, {"id": 168, "english": "Banana", "japanese": "バナナ", "romaji": ["banana"], "categories": ["fruits"], "script": "katakana"}, {"id": 169, "english": "Pineapple", "japanese": "パイナップル", "romaji": ["painappuru"], "categories": ["fruits"], "script": "katakana"}, {"id": 170, "english": "Orange", "japanese": "オレンジ", "romaji": ["orenji"], "categories": ["fruits"], "script": "katakana"}, {"id": 171, "english": "Coconut", "japanese": "ココナツ", "romaji": ["kokonatsu"], "categories": ["fruits"], "script": "katakana"}, {"id": 172, "english": "Starfruit", "japanese": "スターフルーツ", "romaji": ["sutaafuruutsu", "sutāfurūtsu"], "categories": ["fruits"], "script": "katakana"}, {"id": 173, "english": "Duku fruit", "japanese": "ドゥク", "romaji": ["duku"], "categories": ["fruits"], "script": "katakana"}, {"id": 174, "english": "Satay (grilled meat skewers)", "japanese": "サテー", "romaji": ["satee", "satē"], "categories": ["food"], "script": "katakana"}, {"id": 175, "english": "Roti canai (flaky flatbread)", "japanese": "ロティチャナイ", "romaji": ["rotichanai"], "categories": ["food"], "script": "katakana"}, {"id": 176, "english": "Nasi lemak (coconut rice)", "japanese": "ナシルマ", "romaji": ["nashiruma"], "categories": ["food"], "script": "katakana"}, {"id": 177, "english": "Chicken rice", "japanese": "ナシアヤム", "romaji": ["nashiayamu"], "categories": ["food"], "script": "katakana"}, {"id": 178, "english": "Sambal (chilli paste / sauce)", "japanese": "サムバル", "romaji": ["samubaru"], "categories": ["food"], "script": "katakana"}, {"id": 179, "english": "Laksa (noodle soup)", "japanese": "ラクサ", "romaji": ["rakusa"], "categories": ["food"], "script": "katakana"}, {"id": 180, "english": "Fried banana / banana fritters", "japanese": "ゴレンピサン", "romaji": ["gorenpisan"], "categories": ["food"], "script": "katakana"}, {"id": 181, "english": "Fried noodles / mee goreng", "japanese": "ミゴレン", "romaji": ["migoren", "yakisoba"], "categories": ["food"], "script": "katakana", "alternative": "やきそば (yakisoba)"}, {"id": 182, "english": "Fried rice / nasi goreng", "japanese": "ナシゴレン", "romaji": ["nashigoren", "yakimeshi"], "categories": ["food"], "script": "katakana", "alternative": "やきめし (yakimeshi)"}, {"id": 183, "english": "Rendang", "japanese": "ルンダン", "romaji": ["rundan"], "categories": ["food"], "script": "katakana"}, {"id": 184, "english": "Rojak (mixed salad with sauce)", "japanese": "ロジャク", "romaji": ["rojaku"], "categories": ["food"], "script": "katakana"}, {"id": 185, "english": "Curry noodles", "japanese": "ミーカレー", "romaji": ["miikaree", "mīkarē"], "categories": ["food"], "script": "katakana"}, {"id": 186, "english": "Chicken curry", "japanese": "チキンカレー", "romaji": ["chikinkaree", "chikinkarē"], "categories": ["food"], "script": "katakana"}, {"id": 187, "english": "Kangar", "japanese": "カンガー", "romaji": ["kangaa", "kangā"], "categories": ["cities"], "script": "katakana"}, {"id": 188, "english": "Alor Setar", "japanese": "アロースター", "romaji": ["aroosutaa", "arōsutā"], "categories": ["cities"], "script": "katakana"}, {"id": 189, "english": "George Town", "japanese": "ジョージタウン", "romaji": ["joojitaun", "jōjitaun"], "categories": ["cities"], "script": "katakana"}, {"id": 190, "english": "Ipoh", "japanese": "イポー", "romaji": ["ipoo", "ipō"], "categories": ["cities"], "script": "katakana"}, {"id": 191, "english": "Shah Alam", "japanese": "シャーアラム", "romaji": ["shaa aramu", "shāaramu"], "categories": ["cities"], "script": "katakana"}, {"id": 192, "english": "Kuala Lumpur", "japanese": "クアラルンプール", "romaji": ["kuararunpuuru", "kuararunpūru"], "categories": ["cities"], "script": "katakana"}, {"id": 193, "english": "Seremban", "japanese": "セレンバン", "romaji": ["serenban", "seremban"], "categories": ["cities"], "script": "katakana"}, {"id": 194, "english": "Malacca / Melaka", "japanese": "マラッカ", "romaji": ["marakka"], "categories": ["cities", "places"], "script": "katakana"}, {"id": 195, "english": "Johor Bahru", "japanese": "ジョホールバル", "romaji": ["johoorubaru", "johōrubaru"], "categories": ["cities"], "script": "katakana"}, {"id": 196, "english": "Kuantan", "japanese": "クアンタン", "romaji": ["kuantan"], "categories": ["cities"], "script": "katakana"}, {"id": 197, "english": "Kuala Terengganu", "japanese": "クアラトレンガヌ", "romaji": ["kuaratorenganu"], "categories": ["cities"], "script": "katakana"}, {"id": 198, "english": "Kota Bharu", "japanese": "コタバル", "romaji": ["kotabaru"], "categories": ["cities"], "script": "katakana"}, {"id": 199, "english": "Kota Kinabalu", "japanese": "コタキナバル", "romaji": ["kotakinabaru"], "categories": ["cities"], "script": "katakana"}, {"id": 200, "english": "Kuching", "japanese": "クチン", "romaji": ["kuchin"], "categories": ["cities"], "script": "katakana"}, {"id": 201, "english": "Jakarta", "japanese": "ジャカルタ", "romaji": ["jakaruta"], "categories": ["cities"], "script": "katakana"}, {"id": 202, "english": "Seri Begawan", "japanese": "セリベガワン", "romaji": ["seribegawan"], "categories": ["cities"], "script": "katakana"}, {"id": 203, "english": "Bangkok", "japanese": "バンコク", "romaji": ["bankoku"], "categories": ["cities"], "script": "katakana"}, {"id": 204, "english": "Manila", "japanese": "マニラ", "romaji": ["manira"], "categories": ["cities"], "script": "katakana"}, {"id": 205, "english": "Putrajaya", "japanese": "プトラジャヤ", "romaji": ["putorajaya"], "categories": ["cities"], "script": "katakana"}, {"id": 206, "english": "Bangi", "japanese": "バンギ", "romaji": ["bangi"], "categories": ["cities"], "script": "katakana"}, {"id": 207, "english": "Serdang", "japanese": "セルダン", "romaji": ["serudan"], "categories": ["cities"], "script": "katakana"}, {"id": 208, "english": "Langkawi", "japanese": "ランカウイ", "romaji": ["rankaui"], "categories": ["cities"], "script": "katakana"}, {"id": 209, "english": "Perlis", "japanese": "ペルリス", "romaji": ["perurisu"], "categories": ["places"], "script": "katakana"}, {"id": 210, "english": "Kedah", "japanese": "ケダ", "romaji": ["keda"], "categories": ["places"], "script": "katakana"}, {"id": 211, "english": "Penang", "japanese": "ペナン", "romaji": ["penan"], "categories": ["places"], "script": "katakana"}, {"id": 212, "english": "Perak", "japanese": "ペラ", "romaji": ["pera"], "categories": ["places"], "script": "katakana"}, {"id": 213, "english": "Selangor", "japanese": "スランゴール", "romaji": ["surangooru", "surangōru"], "categories": ["places"], "script": "katakana"}, {"id": 214, "english": "Federal Territory", "japanese": "れんぽうちょっかつち", "romaji": ["renpou chokkatsuchi", "renpō chokkatsuchi"], "categories": ["places"], "script": "hiragana"}, {"id": 215, "english": "Negeri Sembilan", "japanese": "ネグリセンビラン", "romaji": ["negurisenbiran", "negurisembiran"], "categories": ["places"], "script": "katakana"}, {"id": 216, "english": "Johor", "japanese": "ジョホール", "romaji": ["johooru", "johōru"], "categories": ["places"], "script": "katakana"}, {"id": 217, "english": "Pahang", "japanese": "パハン", "romaji": ["pahan"], "categories": ["places"], "script": "katakana"}, {"id": 218, "english": "Terengganu", "japanese": "トレンガヌ", "romaji": ["torenganu"], "categories": ["places"], "script": "katakana"}, {"id": 219, "english": "Kelantan", "japanese": "クランタン", "romaji": ["kurantan"], "categories": ["places"], "script": "katakana"}, {"id": 220, "english": "Sabah", "japanese": "サバ", "romaji": ["saba"], "categories": ["places"], "script": "katakana"}, {"id": 221, "english": "Sarawak", "japanese": "サラワク", "romaji": ["sarawaku"], "categories": ["places"], "script": "katakana"}, {"id": 222, "english": "Indonesia", "japanese": "インドネシア", "romaji": ["indoneshia"], "categories": ["places"], "script": "katakana"}, {"id": 223, "english": "Brunei", "japanese": "ブルネイ", "romaji": ["burunei"], "categories": ["places"], "script": "katakana"}, {"id": 224, "english": "Singapore", "japanese": "シンガポール", "romaji": ["shingapooru", "shingapōru"], "categories": ["places"], "script": "katakana"}, {"id": 225, "english": "Thailand", "japanese": "タイ", "romaji": ["tai"], "categories": ["places"], "script": "katakana"}, {"id": 226, "english": "Philippines", "japanese": "フィリピン", "romaji": ["firipin"], "categories": ["places"], "script": "katakana"}, {"id": 227, "english": "Number (assigned number, e.g. phone number)", "japanese": "ばんごう", "romaji": ["bangou", "bangō"], "categories": ["numbers"], "script": "hiragana"}, {"id": 228, "english": "Numerals / numbers in general", "japanese": "すうじ", "romaji": ["suuji", "sūji"], "categories": ["numbers"], "script": "hiragana"}, {"id": 229, "english": "1", "japanese": "いち", "romaji": ["ichi"], "categories": ["numbers"], "script": "hiragana"}, {"id": 230, "english": "2", "japanese": "に", "romaji": ["ni"], "categories": ["numbers"], "script": "hiragana"}, {"id": 231, "english": "3", "japanese": "さん", "romaji": ["san"], "categories": ["numbers"], "script": "hiragana"}, {"id": 232, "english": "4 (use yon)", "japanese": "よん", "romaji": ["yon"], "categories": ["numbers"], "script": "hiragana"}, {"id": 233, "english": "5", "japanese": "ご", "romaji": ["go"], "categories": ["numbers"], "script": "hiragana"}, {"id": 234, "english": "6", "japanese": "ろく", "romaji": ["roku"], "categories": ["numbers"], "script": "hiragana"}, {"id": 235, "english": "7 (use nana)", "japanese": "なな", "romaji": ["nana"], "categories": ["numbers"], "script": "hiragana"}, {"id": 236, "english": "8", "japanese": "はち", "romaji": ["hachi"], "categories": ["numbers"], "script": "hiragana"}, {"id": 237, "english": "9 (use kyuu)", "japanese": "きゅう", "romaji": ["kyuu", "kyū"], "categories": ["numbers"], "script": "hiragana"}, {"id": 238, "english": "11", "japanese": "じゅういち", "romaji": ["juuichi", "jūichi"], "categories": ["numbers"], "script": "hiragana"}, {"id": 239, "english": "12", "japanese": "じゅうに", "romaji": ["juuni", "jūni"], "categories": ["numbers"], "script": "hiragana"}, {"id": 240, "english": "13", "japanese": "じゅうさん", "romaji": ["juusan", "jūsan"], "categories": ["numbers"], "script": "hiragana"}, {"id": 241, "english": "14 (use yon)", "japanese": "じゅうよん", "romaji": ["juuyon", "jūyon"], "categories": ["numbers"], "script": "hiragana"}, {"id": 242, "english": "15", "japanese": "じゅうご", "romaji": ["juugo", "jūgo"], "categories": ["numbers"], "script": "hiragana"}, {"id": 243, "english": "16", "japanese": "じゅうろく", "romaji": ["juuroku", "jūroku"], "categories": ["numbers"], "script": "hiragana"}, {"id": 244, "english": "17 (use nana)", "japanese": "じゅうなな", "romaji": ["juunana", "jūnana"], "categories": ["numbers"], "script": "hiragana"}, {"id": 245, "english": "18", "japanese": "じゅうはち", "romaji": ["juuhachi", "jūhachi"], "categories": ["numbers"], "script": "hiragana"}, {"id": 246, "english": "19 (use kyuu)", "japanese": "じゅうきゅう", "romaji": ["juukyuu", "jūkyū"], "categories": ["numbers"], "script": "hiragana"}, {"id": 247, "english": "20", "japanese": "にじゅう", "romaji": ["nijuu", "nijū"], "categories": ["numbers"], "script": "hiragana"}, {"id": 248, "english": "21", "japanese": "にじゅういち", "romaji": ["nijuuichi", "nijūichi"], "categories": ["numbers"], "script": "hiragana"}, {"id": 249, "english": "22", "japanese": "にじゅうに", "romaji": ["nijuuni", "nijūni"], "categories": ["numbers"], "script": "hiragana"}, {"id": 250, "english": "23", "japanese": "にじゅうさん", "romaji": ["nijuusan", "nijūsan"], "categories": ["numbers"], "script": "hiragana"}, {"id": 251, "english": "24 (use yon)", "japanese": "にじゅうよん", "romaji": ["nijuuyon", "nijūyon"], "categories": ["numbers"], "script": "hiragana"}, {"id": 252, "english": "25", "japanese": "にじゅうご", "romaji": ["nijuugo", "nijūgo"], "categories": ["numbers"], "script": "hiragana"}, {"id": 253, "english": "30", "japanese": "さんじゅう", "romaji": ["sanjuu", "sanjū"], "categories": ["numbers"], "script": "hiragana"}, {"id": 254, "english": "40", "japanese": "よんじゅう", "romaji": ["yonjuu", "yonjū"], "categories": ["numbers"], "script": "hiragana"}, {"id": 255, "english": "50", "japanese": "ごじゅう", "romaji": ["gojuu", "gojū"], "categories": ["numbers"], "script": "hiragana"}, {"id": 256, "english": "60", "japanese": "ろくじゅう", "romaji": ["rokujuu", "rokujū"], "categories": ["numbers"], "script": "hiragana"}, {"id": 257, "english": "70 (use nana)", "japanese": "ななじゅう", "romaji": ["nanajuu", "nanajū"], "categories": ["numbers"], "script": "hiragana"}, {"id": 258, "english": "80", "japanese": "はちじゅう", "romaji": ["hachijuu", "hachijū"], "categories": ["numbers"], "script": "hiragana"}, {"id": 259, "english": "90", "japanese": "きゅうじゅう", "romaji": ["kyuujuu", "kyūjū"], "categories": ["numbers"], "script": "hiragana"}, {"id": 260, "english": "99", "japanese": "きゅうじゅうきゅう", "romaji": ["kyuujuukyuu", "kyūjūkyū"], "categories": ["numbers"], "script": "hiragana"}, {"id": 261, "english": "101", "japanese": "ひゃくいち", "romaji": ["hyakuichi"], "categories": ["numbers"], "script": "hiragana"}, {"id": 262, "english": "120", "japanese": "ひゃくにじゅう", "romaji": ["hyakunijuu", "hyakunijū"], "categories": ["numbers"], "script": "hiragana"}, {"id": 263, "english": "194", "japanese": "ひゃくきゅうじゅうよん", "romaji": ["hyakukyuujuuyon", "hyakukyūjūyon"], "categories": ["numbers"], "script": "hiragana"}, {"id": 264, "english": "200", "japanese": "にひゃく", "romaji": ["nihyaku"], "categories": ["numbers"], "script": "hiragana"}, {"id": 265, "english": "205", "japanese": "にひゃくご", "romaji": ["nihyakugo"], "categories": ["numbers"], "script": "hiragana"}, {"id": 266, "english": "370", "japanese": "さんびゃくななじゅう", "romaji": ["sanbyakunanajuu", "sanbyakunanajū"], "categories": ["numbers"], "script": "hiragana"}, {"id": 267, "english": "411", "japanese": "よんひゃくじゅういち", "romaji": ["yonhyakujuuichi", "yonhyakujūichi"], "categories": ["numbers"], "script": "hiragana"}, {"id": 268, "english": "569", "japanese": "ごひゃくろくじゅうきゅう", "romaji": ["gohyakurokujuukyuu", "gohyakurokujūkyū"], "categories": ["numbers"], "script": "hiragana"}, {"id": 269, "english": "600", "japanese": "ろっぴゃく", "romaji": ["roppyaku"], "categories": ["numbers"], "script": "hiragana"}, {"id": 270, "english": "702", "japanese": "ななひゃくに", "romaji": ["nanahyakuni"], "categories": ["numbers"], "script": "hiragana"}, {"id": 271, "english": "800", "japanese": "はっぴゃく", "romaji": ["happyaku"], "categories": ["numbers"], "script": "hiragana"}, {"id": 272, "english": "986", "japanese": "きゅうひゃくはちじゅうろく", "romaji": ["kyuuhyakuhachijuuroku", "kyūhyakuhachijūroku"], "categories": ["numbers"], "script": "hiragana"}, {"id": 273, "english": "1,001", "japanese": "せんいち", "romaji": ["senichi", "sen'ichi"], "categories": ["numbers"], "script": "hiragana"}, {"id": 274, "english": "2,020", "japanese": "にせんにじゅう", "romaji": ["nisennijuu", "nisennijū"], "categories": ["numbers"], "script": "hiragana"}, {"id": 275, "english": "3,000", "japanese": "さんぜん", "romaji": ["sanzen"], "categories": ["numbers"], "script": "hiragana"}, {"id": 276, "english": "3,300", "japanese": "さんぜんさんびゃく", "romaji": ["sanzensanbyaku"], "categories": ["numbers"], "script": "hiragana"}, {"id": 277, "english": "4,019", "japanese": "よんせんじゅうきゅう", "romaji": ["yonsenjuukyuu", "yonsenjūkyū"], "categories": ["numbers"], "script": "hiragana"}, {"id": 278, "english": "5,140", "japanese": "ごせんひゃくよんじゅう", "romaji": ["gosenhyakuyonjuu", "gosenhyakuyonjū"], "categories": ["numbers"], "script": "hiragana"}, {"id": 279, "english": "6,600", "japanese": "ろくせんろっぴゃく", "romaji": ["rokusenroppyaku"], "categories": ["numbers"], "script": "hiragana"}, {"id": 280, "english": "7,251", "japanese": "ななせんにひゃくごじゅういち", "romaji": ["nanasennihyakugojuuichi", "nanasennihyakugojūichi"], "categories": ["numbers"], "script": "hiragana"}, {"id": 281, "english": "8,000", "japanese": "はっせん", "romaji": ["hassen"], "categories": ["numbers"], "script": "hiragana"}, {"id": 282, "english": "9,007", "japanese": "きゅうせんなな", "romaji": ["kyuusennana", "kyūsennana"], "categories": ["numbers"], "script": "hiragana"}, {"id": 283, "english": "10,000", "japanese": "いちまん", "romaji": ["ichiman"], "categories": ["numbers"], "script": "hiragana"}, {"id": 284, "english": "10,000 yen", "japanese": "いちまんえん", "romaji": ["ichiman en"], "categories": ["currency"], "script": "hiragana"}, {"id": 285, "english": "5,000 yen", "japanese": "ごせんえん", "romaji": ["gosen en"], "categories": ["currency"], "script": "hiragana"}, {"id": 286, "english": "1,000 yen", "japanese": "せんえん", "romaji": ["sen en"], "categories": ["currency"], "script": "hiragana"}, {"id": 287, "english": "500 yen", "japanese": "ごひゃくえん", "romaji": ["gohyaku en"], "categories": ["currency"], "script": "hiragana"}, {"id": 288, "english": "100 yen", "japanese": "ひゃくえん", "romaji": ["hyaku en"], "categories": ["currency"], "script": "hiragana"}, {"id": 289, "english": "50 yen", "japanese": "ごじゅうえん", "romaji": ["gojuu en", "gojū en"], "categories": ["currency"], "script": "hiragana"}, {"id": 290, "english": "10 yen", "japanese": "じゅうえん", "romaji": ["juu en", "jū en"], "categories": ["currency"], "script": "hiragana"}, {"id": 291, "english": "5 yen", "japanese": "ごえん", "romaji": ["go en"], "categories": ["currency"], "script": "hiragana"}, {"id": 292, "english": "1 yen", "japanese": "いちえん", "romaji": ["ichi en"], "categories": ["currency"], "script": "hiragana"}, {"id": 293, "english": "One thing (general counter)", "japanese": "ひとつ", "romaji": ["hitotsu"], "categories": ["counters"], "script": "hiragana"}, {"id": 294, "english": "Two things (general counter)", "japanese": "ふたつ", "romaji": ["futatsu"], "categories": ["counters"], "script": "hiragana"}, {"id": 295, "english": "Three things (general counter)", "japanese": "みっつ", "romaji": ["mittsu"], "categories": ["counters"], "script": "hiragana"}, {"id": 296, "english": "Four things (general counter)", "japanese": "よっつ", "romaji": ["yottsu"], "categories": ["counters"], "script": "hiragana"}, {"id": 297, "english": "Five things (general counter)", "japanese": "いつつ", "romaji": ["itsutsu"], "categories": ["counters"], "script": "hiragana"}, {"id": 298, "english": "Six things (general counter)", "japanese": "むっつ", "romaji": ["muttsu"], "categories": ["counters"], "script": "hiragana"}, {"id": 299, "english": "Seven things (general counter)", "japanese": "ななつ", "romaji": ["nanatsu"], "categories": ["counters"], "script": "hiragana"}, {"id": 300, "english": "Eight things (general counter)", "japanese": "やっつ", "romaji": ["yattsu"], "categories": ["counters"], "script": "hiragana"}, {"id": 301, "english": "Nine things (general counter)", "japanese": "ここのつ", "romaji": ["kokonotsu"], "categories": ["counters"], "script": "hiragana"}, {"id": 302, "english": "Ten things (general counter)", "japanese": "とお", "romaji": ["too", "tō"], "categories": ["counters"], "script": "hiragana"}, {"id": 303, "english": "How many things?", "japanese": "いくつ", "romaji": ["ikutsu"], "categories": ["counters"], "script": "hiragana"}, {"id": 304, "english": "Counter for people (suffix)", "japanese": "にん", "romaji": ["nin"], "categories": ["counters"], "script": "hiragana"}, {"id": 305, "english": "One person", "japanese": "ひとり", "romaji": ["hitori"], "categories": ["counters"], "script": "hiragana"}, {"id": 306, "english": "Two people", "japanese": "ふたり", "romaji": ["futari"], "categories": ["counters"], "script": "hiragana"}, {"id": 307, "english": "Three people", "japanese": "さんにん", "romaji": ["sannin"], "categories": ["counters"], "script": "hiragana"}, {"id": 308, "english": "Four people", "japanese": "よにん", "romaji": ["yonin"], "categories": ["counters"], "script": "hiragana"}, {"id": 309, "english": "Five people", "japanese": "ごにん", "romaji": ["gonin"], "categories": ["counters"], "script": "hiragana"}, {"id": 310, "english": "Counter for thin, flat items (suffix)", "japanese": "まい", "romaji": ["mai"], "categories": ["counters"], "script": "hiragana"}, {"id": 311, "english": "Counter for machines / vehicles (suffix)", "japanese": "だい", "romaji": ["dai"], "categories": ["counters"], "script": "hiragana"}, {"id": 312, "english": "Age counter (years old; suffix)", "japanese": "さい", "romaji": ["sai"], "categories": ["ages"], "script": "hiragana"}, {"id": 313, "english": "1 year old", "japanese": "いっさい", "romaji": ["issai"], "categories": ["ages"], "script": "hiragana"}, {"id": 314, "english": "2 years old", "japanese": "にさい", "romaji": ["nisai"], "categories": ["ages"], "script": "hiragana"}, {"id": 315, "english": "3 years old", "japanese": "さんさい", "romaji": ["sansai"], "categories": ["ages"], "script": "hiragana"}, {"id": 316, "english": "4 years old", "japanese": "よんさい", "romaji": ["yonsai"], "categories": ["ages"], "script": "hiragana"}, {"id": 317, "english": "5 years old", "japanese": "ごさい", "romaji": ["gosai"], "categories": ["ages"], "script": "hiragana"}, {"id": 318, "english": "6 years old", "japanese": "ろくさい", "romaji": ["rokusai"], "categories": ["ages"], "script": "hiragana"}, {"id": 319, "english": "7 years old", "japanese": "ななさい", "romaji": ["nanasai"], "categories": ["ages"], "script": "hiragana"}, {"id": 320, "english": "8 years old", "japanese": "はっさい", "romaji": ["hassai"], "categories": ["ages"], "script": "hiragana"}, {"id": 321, "english": "9 years old", "japanese": "きゅうさい", "romaji": ["kyuusai", "kyūsai"], "categories": ["ages"], "script": "hiragana"}, {"id": 322, "english": "10 years old", "japanese": "じゅっさい", "romaji": ["jussai", "jissai"], "categories": ["ages"], "script": "hiragana", "alternative": "じっさい (jissai)"}, {"id": 323, "english": "20 years old (special reading)", "japanese": "はたち", "romaji": ["hatachi"], "categories": ["ages"], "script": "hiragana", "alternative": "にじゅっさい (nijussai) / にじっさい (nijissai)"}, {"id": 324, "english": "Topic marker (particle, pronounced wa)", "japanese": "は", "romaji": ["wa"], "categories": ["grammar"], "script": "hiragana"}, {"id": 325, "english": "Also / too (particle)", "japanese": "も", "romaji": ["mo"], "categories": ["grammar"], "script": "hiragana"}, {"id": 326, "english": "Possession / belonging (particle)", "japanese": "の", "romaji": ["no"], "categories": ["grammar"], "script": "hiragana"}, {"id": 327, "english": "How old are you? (using nansai)", "japanese": "なんさいですか", "romaji": ["nansai desu ka"], "categories": ["grammar"], "script": "hiragana"}, {"id": 328, "english": "How old are you? (polite, using oikutsu)", "japanese": "おいくつですか", "romaji": ["oikutsu desu ka"], "categories": ["grammar"], "script": "hiragana"}, {"id": 329, "english": "How many people?", "japanese": "なんにん", "romaji": ["nannin", "nan-nin"], "categories": ["grammar"], "script": "hiragana"}, {"id": 330, "english": "What nationality?", "japanese": "なにじん", "romaji": ["nanijin", "nani-jin"], "categories": ["grammar"], "script": "hiragana"}];
+const $=id=>document.getElementById(id), KEY='kana-paper-v2';let state=null;
+
+const synth=window.speechSynthesis;
+let speechToken=0, activeSpeech=null;
+function stopSpeech(){speechToken++;if(synth)synth.cancel();activeSpeech=null}
+function speechControls(parent,word){
+ const controls=text(parent,'div','','actions');
+ const normal=text(controls,'button','🔊 Listen');normal.type='button';
+ const slow=text(controls,'button','🔊 Slow','secondary');slow.type='button';
+ const status=text(parent,'p','','small');status.setAttribute('aria-live','polite');
+ function play(rate){
+  stopSpeech();
+  if(!synth||!window.SpeechSynthesisUtterance){status.textContent='Audio is not supported here. Open this file in Chrome or Edge.';return}
+  const voices=synth.getVoices().filter(v=>/^ja(?:[-_]|$)/i.test(v.lang));
+  if(!voices.length){status.textContent='No Japanese voice is available yet. Try again in a moment. If this continues, enable a Japanese speech voice on your device and reopen the browser.';return}
+  const voice=voices.find(v=>v.localService)||voices[0];
+  const utterance=new window.SpeechSynthesisUtterance(word.japanese==='を'?'お':word.japanese==='は'?'わ':word.japanese);
+  utterance.voice=voice;utterance.lang='ja-JP';utterance.rate=rate;utterance.pitch=1;utterance.volume=1;
+  activeSpeech=utterance;const token=speechToken;
+  status.textContent='Preparing Japanese pronunciation…';
+  utterance.onstart=()=>{if(token===speechToken)status.textContent=rate<1?'Playing slowly…':'Playing…'};
+  utterance.onend=()=>{if(token===speechToken){status.textContent='Listen again whenever you like.';activeSpeech=null}};
+  utterance.onerror=e=>{if(token===speechToken){status.textContent='Audio could not play. Check your Japanese speech voice and try again.';activeSpeech=null}};
+  try{synth.speak(utterance)}catch(e){status.textContent='Audio could not play in this browser.'}
+ }
+ normal.onclick=()=>play(1);slow.onclick=()=>play(0.7);
+ if(!synth||!window.SpeechSynthesisUtterance){normal.disabled=true;slow.disabled=true;status.textContent='Audio requires a browser with Japanese speech support.'}
+}
+if(synth){synth.getVoices();if(synth.addEventListener)synth.addEventListener('voiceschanged',()=>synth.getVoices())}
+
+function roman(s){return s.normalize('NFKC').toLowerCase().replace(/[\s\-'’]/g,'').replace(/sy/g,'sh').replace(/ty/g,'ch').replace(/zy/g,'j').replace(/si/g,'shi').replace(/ti/g,'chi').replace(/tu/g,'tsu').replace(/hu/g,'fu').replace(/zi/g,'ji')}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function load(){try{let s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.ids)&&s.ids.length&&s.ids.every(i=>Number.isInteger(i)&&WORDS[i])&&s.index>=0&&s.index<=s.ids.length&&Array.isArray(s.answers))return s}catch(e){}return null}
+function screen(id){stopSpeech();['home','test','results','analytics'].forEach(s=>$(s).hidden=s!==id);try{window.scrollTo(0,0)}catch(e){}}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(ids){if(!ids.length)return;pauseClock();state={session:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),elapsed:0,ids:shuffle(ids),index:0,answers:[],draft:''};save();render()}
+function text(parent,tag,value,cls){let e=document.createElement(tag);e.textContent=value;if(cls)e.className=cls;parent.appendChild(e);return e}
+function render(){if(state.index>=state.ids.length){finish();return}screen('test');let w=WORDS[state.ids[state.index]],a=state.answers[state.index];$('position').textContent=`Question ${state.index+1} of ${state.ids.length}`;$('bar').style.width=`${state.index/state.ids.length*100}%`;$('scriptBadge').textContent=w.script;$('prompt').textContent=w.english;$('romaji').value=a?a.typed:state.draft;$('romaji').disabled=!!a;$('done').hidden=!!a;$('next').hidden=!a;$('feedback').hidden=!a;$('selfcheck').hidden=!a;$('score').textContent=`${state.answers.length} answers revealed`;$('next').textContent=state.index===state.ids.length-1?'See results':'Next word';if(!a)beginClock();if(a){let el=$('feedback');el.replaceChildren();el.className='answer';text(el,'div','Compare with your paper','status');text(el,'div',w.japanese,'jp');text(el,'div',w.romaji.join(' / '));if(w.alternative)text(el,'p','Also in your book: '+w.alternative,'small');speechControls(el,w);text(el,'p',a.r===null?'Romaji not entered — no score.':a.r?'Your romaji is correct.':`Your romaji: ${a.typed} — review the answer above.`,'small');$('selfstatus').textContent=a.paper===true?'Marked correct.':a.paper===false?'Saved for more practice.':'Optional: mark your paper answer or press Next.';$('correct').setAttribute('aria-pressed',String(a.paper===true));$('missed').setAttribute('aria-pressed',String(a.paper===false))}}
+$('form').addEventListener('submit',e=>{e.preventDefault();if(!state||state.answers[state.index])return;let typed=$('romaji').value.trim(),w=WORDS[state.ids[state.index]];pauseClock();state.session=state.session||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);state.answers.push({timestamp:new Date().toISOString(),localDate:localDay(),seconds:Math.round((state.elapsed||0)/100)/10,typed,r:typed?w.romaji.some(a=>roman(a)===roman(typed)):null,paper:null});storeAttempt();save();render();$('next').focus()});
+$('romaji').addEventListener('input',()=>{if(state){state.draft=$('romaji').value;save()}});
+function mark(value){state.answers[state.index].paper=value;storeAttempt();save();render()}
+$('correct').onclick=()=>mark(true);$('missed').onclick=()=>mark(false);
+$('next').onclick=()=>{if(!state.answers[state.index])return;pauseClock();state.index++;state.elapsed=0;state.draft='';save();render()};
+function beginScript(filter){$('script').value=filter;let ids=WORDS.filter(w=>filter==='all'||w.script===filter||w.categories.includes(filter)).map(w=>w.id);shuffle(ids);let count=$('length').value;start(ids.slice(0,count==='all'||!count?ids.length:Number(count)))};
+$('start').onclick=()=>beginScript($('script').value||'all');
+function home(){pauseClock();screen('home');$('resume').hidden=!load()}
+$('homeButton').onclick=home;$('restart').onclick=home;$('resume').onclick=()=>{state=load();if(state)render()};
+function finish(){screen('results');let marked=state.answers.filter(a=>a.paper!==null),typed=state.answers.filter(a=>a.r!==null);$('totalScore').textContent=marked.length?`${marked.filter(a=>a.paper).length} / ${marked.length}`:'Not marked';$('breakdown').replaceChildren();text($('breakdown'),'p',`${state.answers.length} words practised · ${state.answers.length-marked.length} paper answers unmarked`);text($('breakdown'),'p',typed.length?`Typed romaji: ${typed.filter(a=>a.r).length} / ${typed.length} correct`:'No romaji typed');let missed=state.ids.filter((id,i)=>state.answers[i].paper===false||state.answers[i].r===false);$('retry').hidden=!missed.length;$('retry').onclick=()=>start(missed);$('review').replaceChildren();state.ids.forEach((id,i)=>{let w=WORDS[id],a=state.answers[i],div=text($('review'),'div','','review');text(div,'strong',w.english);text(div,'p',`${w.japanese} · ${w.romaji.join(' / ')}`);if(w.alternative)text(div,'p','Also in your book: '+w.alternative,'small');speechControls(div,w);text(div,'p',`Paper: ${a.paper===null?'unmarked':a.paper?'correct':'needs practice'}`,'small');if(a.typed)text(div,'p',`Your romaji: ${a.typed} (${a.r?'correct':'needs practice'})`,'small')})}
+const HISTORY_KEY='kana-learning-history-v1';
+let history=[];try{const raw=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');if(Array.isArray(raw))history=raw.filter(r=>r&&typeof r.attempt_id==='string'&&WORDS[r.word_id]&&typeof r.timestamp==='string')}catch(e){}
+let clockStart=null;
+function pauseClock(){if(clockStart!==null&&state){state.elapsed=(state.elapsed||0)+Math.max(0,Date.now()-clockStart);clockStart=null;save()}}
+function beginClock(){if(state&&!state.answers[state.index]&&clockStart===null&&!document.hidden)clockStart=Date.now()}
+function storeAttempt(){
+ const a=state.answers[state.index];if(!a||!a.timestamp)return;
+ const w=WORDS[state.ids[state.index]],id=state.session+':'+state.index;
+ const row={attempt_id:id,session_id:state.session,timestamp:a.timestamp,local_date:a.localDate,word_id:w.id,english:w.english,japanese:w.japanese,script:w.script,categories:w.categories.join('|'),paper_correct:a.paper,romaji_correct:a.r,typed_romaji:a.typed,recall_seconds:a.seconds};
+ const i=history.findIndex(r=>r.attempt_id===id);if(i<0)history.push(row);else history[i]=row;
+ try{localStorage.setItem(HISTORY_KEY,JSON.stringify(history));$('storageNote').textContent='History is saved in this browser only. Export CSV to keep a backup.'}catch(e){$('storageNote').textContent='Browser storage is unavailable or full. Export CSV before closing to keep your history.'}
+}
+function localDay(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function percentage(rows,key){const valid=rows.filter(r=>typeof r[key]==='boolean');return valid.length?`${Math.round(100*valid.filter(r=>r[key]).length/valid.length)}% (${valid.filter(r=>r[key]).length}/${valid.length})`:'—'}
+function median(values){const a=values.filter(Number.isFinite).sort((a,b)=>a-b);return a.length?(a[Math.floor((a.length-1)/2)]+a[Math.ceil((a.length-1)/2)])/2:null}
+function table(parent,headers,rows){const wrap=text(parent,'div','','table-wrap'),t=text(wrap,'table',''),head=text(t,'thead',''),tr=text(head,'tr','');headers.forEach(h=>text(tr,'th',h));const body=text(t,'tbody','');rows.forEach(row=>{const tr=text(body,'tr','');row.forEach(v=>text(tr,'td',String(v)))});return t}
+function missedWords(rows){const groups=new Map();rows.forEach(r=>{if(!groups.has(r.word_id))groups.set(r.word_id,[]);groups.get(r.word_id).push(r)});return [...groups].map(([id,rs])=>({id,rows:rs,misses:rs.filter(r=>r.paper_correct===false||r.romaji_correct===false).length})).filter(g=>g.misses).sort((a,b)=>b.misses-a.misses||a.id-b.id)}
+function dashboard(){
+ pauseClock();screen('analytics');const rows=history;
+ $('stats').replaceChildren();const seconds=median(rows.map(r=>r.recall_seconds));
+ [['Attempts',rows.length],['Unique words',new Set(rows.map(r=>r.word_id)).size],['Paper accuracy (self-marked)',percentage(rows,'paper_correct')],['Romaji accuracy (automatic)',percentage(rows,'romaji_correct')],['Median time to reveal',seconds===null?'—':seconds.toFixed(1)+' s']].forEach(([label,value])=>{const d=text($('stats'),'div','','metric');text(d,'strong',value);text(d,'p',label,'small')});
+ $('emptyHistory').hidden=rows.length>0;$('exportCsv').disabled=!rows.length;
+ $('daily').replaceChildren();const days=[...new Set(rows.map(r=>r.local_date))].sort();
+ if(days.length){text($('daily'),'p','Self-marked paper accuracy · last 14 practice days','small');days.slice(-14).forEach(day=>{const rs=rows.filter(r=>r.local_date===day),scored=rs.filter(r=>typeof r.paper_correct==='boolean');const label=text($('daily'),'div',day+' · '+percentage(rs,'paper_correct'),'small');if(scored.length){const track=text($('daily'),'div','','progress');track.style.margin='6px 0 12px';const fill=text(track,'div','');fill.style.width=(100*scored.filter(r=>r.paper_correct).length/scored.length)+'%'}});table($('daily'),['Date','Attempts','Paper accuracy','Romaji accuracy'],days.map(day=>{const rs=rows.filter(r=>r.local_date===day);return [day,rs.length,percentage(rs,'paper_correct'),percentage(rs,'romaji_correct')]}))}
+ $('categories').replaceChildren();
+ const labels={hiragana:'Hiragana',katakana:'Katakana',notes:'Original notes',fruits:'Fruits',food:'Food',cities:'Cities',places:'States / countries',numbers:'Numbers',currency:'Yen amounts',counters:'Counters',ages:'Ages',grammar:'Particles & questions'};
+ table($('categories'),['Category','Attempts','Paper accuracy','Romaji accuracy'],Object.entries(labels).map(([key,name])=>{const rs=rows.filter(r=>r.script===key||r.categories.split('|').includes(key));return [name,rs.length,percentage(rs,'paper_correct'),percentage(rs,'romaji_correct')]}));
+ const hard=missedWords(rows);$('hardest').replaceChildren();$('reviseRecommended').disabled=!hard.length;
+ if(hard.length)table($('hardest'),['Word','Missed attempts','Total attempts','Paper accuracy','Romaji accuracy'],hard.slice(0,15).map(g=>[WORDS[g.id].english,g.misses,g.rows.length,percentage(g.rows,'paper_correct'),percentage(g.rows,'romaji_correct')]));else text($('hardest'),'p','No missed answers recorded yet.');
+ $('reviseRecommended').onclick=()=>start(hard.slice(0,15).map(g=>g.id));
+}
+function csvContent(){const fields=['attempt_id','session_id','timestamp','local_date','word_id','english','japanese','script','categories','paper_correct','romaji_correct','typed_romaji','recall_seconds'];const quote=v=>{let s=v===null||v===undefined?'':String(v);if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};return '\ufeff'+[fields.join(','),...history.map(r=>fields.map(f=>quote(r[f])).join(','))].join('\r\n')}
+$('exportCsv').onclick=()=>{const url=URL.createObjectURL(new Blob([csvContent()],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='kana-practice-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('dashboardButton').onclick=dashboard;$('resultDashboard').onclick=dashboard;$('analyticsHome').onclick=home;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseClock();else if(!$('test').hidden)beginClock()});
+window.addEventListener('pagehide',pauseClock);
+
+home();
+window.kanaPause=()=>{pauseClock();stopSpeech();save()};
+})();
+</script><script>(()=>{
+'use strict';
+const CARDS=[
+  {
+    "id": 0,
+    "category": "self",
+    "q": "自己紹介をお願いします。",
+    "qr": "Jiko shōkai o onegaishimasu.",
+    "qe": "Please introduce yourself.",
+    "a": "はじめまして。私はケシーカです。カジャンから来ました。私は二十二歳です。どうぞよろしくお願いします。",
+    "ar": "Hajimemashite. Watashi wa Kesheeka desu. Kajan kara kimashita. Watashi wa nijūni-sai desu. Dōzo yoroshiku onegaishimasu.",
+    "ae": "Nice to meet you. I’m Kesheeka. I’m from Kajang. I’m 22 years old. Pleased to meet you."
+  },
+  {
+    "id": 1,
+    "category": "self",
+    "q": "お名前は何ですか。",
+    "qr": "Onamae wa nan desu ka?",
+    "qe": "What is your name?",
+    "a": "私はケシーカです。",
+    "ar": "Watashi wa Kesheeka desu.",
+    "ae": "I’m Kesheeka."
+  },
+  {
+    "id": 2,
+    "category": "self",
+    "q": "どこから来ましたか。",
+    "qr": "Doko kara kimashita ka?",
+    "qe": "Where are you from?",
+    "a": "カジャンから来ました。",
+    "ar": "Kajan kara kimashita.",
+    "ae": "I’m from Kajang."
+  },
+  {
+    "id": 3,
+    "category": "self",
+    "q": "何歳ですか。",
+    "qr": "Nan-sai desu ka?",
+    "qe": "How old are you?",
+    "a": "二十二歳です。",
+    "ar": "Nijūni-sai desu.",
+    "ae": "I’m 22 years old."
+  },
+  {
+    "id": 4,
+    "category": "self",
+    "q": "趣味は何ですか。",
+    "qr": "Shumi wa nan desu ka?",
+    "qe": "What are your hobbies?",
+    "a": "私の趣味はダンスとカラオケです。",
+    "ar": "Watashi no shumi wa dansu to karaoke desu.",
+    "ae": "My hobbies are dancing and karaoke."
+  },
+  {
+    "category": "self",
+    "q": "どんな歌が好きですか。",
+    "qr": "Donna uta ga suki desu ka?",
+    "qe": "What kind of songs do you like?",
+    "a": "私は英語の歌が好きです。",
+    "ar": "Watashi wa eigo no uta ga suki desu.",
+    "ae": "I like English songs.",
+    "id": 5
+  },
+  {
+    "category": "self",
+    "q": "好きな歌は何ですか。",
+    "qr": "Suki na uta wa nan desu ka?",
+    "qe": "What is your favourite song?",
+    "a": "私はファウジアの「Unethical」が好きです。",
+    "ar": "Watashi wa Faouzia no “Unethical” ga suki desu.",
+    "ae": "I like “Unethical” by Faouzia.",
+    "id": 6
+  },
+  {
+    "id": 7,
+    "category": "self",
+    "q": "学生ですか。",
+    "qr": "Gakusei desu ka?",
+    "qe": "Are you a student?",
+    "a": "はい、私は学生です。",
+    "ar": "Hai, watashi wa gakusei desu.",
+    "ae": "Yes, I’m a student."
+  },
+  {
+    "id": 8,
+    "category": "self",
+    "q": "どこの大学の学生ですか。",
+    "qr": "Doko no daigaku no gakusei desu ka?",
+    "qe": "Which university do you attend?",
+    "a": "私はユーピーエムの学生です。",
+    "ar": "Watashi wa UPM no gakusei desu.",
+    "ae": "I’m a UPM student."
+  },
+  {
+    "id": 9,
+    "category": "self",
+    "q": "何を勉強していますか。",
+    "qr": "Nani o benkyō shite imasu ka?",
+    "qe": "What do you study?",
+    "a": "私はコンピューターサイエンスを学んでいます。",
+    "ar": "Watashi wa konpyūtā saiensu o manande imasu.",
+    "ae": "I’m studying computer science."
+  },
+  {
+    "id": 10,
+    "category": "self",
+    "q": "タミル語を話せますか。",
+    "qr": "Tamiru-go o hanasemasu ka?",
+    "qe": "Can you speak Tamil?",
+    "a": "いいえ、私はタミル語を話せません。",
+    "ar": "Iie, watashi wa Tamiru-go o hanasemasen.",
+    "ae": "No, I can’t speak Tamil."
+  },
+  {
+    "id": 11,
+    "category": "self",
+    "q": "中国語を話せますか。",
+    "qr": "Chūgokugo o hanasemasu ka?",
+    "qe": "Can you speak Chinese?",
+    "a": "はい、私は中国語を話せます。",
+    "ar": "Hai, watashi wa Chūgokugo o hanasemasu.",
+    "ae": "Yes, I can speak Chinese."
+  },
+  {
+    "id": 12,
+    "category": "self",
+    "q": "今、どこに住んでいますか。",
+    "qr": "Ima, doko ni sunde imasu ka?",
+    "qe": "Where do you currently live?",
+    "a": "私は今、両親と一緒にカジャンに住んでいます。",
+    "ar": "Watashi wa ima, ryōshin to issho ni Kajan ni sunde imasu.",
+    "ae": "I currently live in Kajang with my parents."
+  },
+  {
+    "id": 13,
+    "category": "self",
+    "q": "誰と住んでいますか。",
+    "qr": "Dare to sunde imasu ka?",
+    "qe": "Who do you live with?",
+    "a": "私は両親と住んでいます。",
+    "ar": "Watashi wa ryōshin to sunde imasu.",
+    "ae": "I live with my parents."
+  },
+  {
+    "id": 14,
+    "category": "family",
+    "q": "ご家族は何人ですか。",
+    "qr": "Gokazoku wa nan-nin desu ka?",
+    "qe": "How many people are in your family?",
+    "a": "私の家族は五人です。",
+    "ar": "Watashi no kazoku wa go-nin desu.",
+    "ae": "There are five people in my family."
+  },
+  {
+    "id": 15,
+    "category": "family",
+    "q": "ご家族は誰と誰ですか。",
+    "qr": "Gokazoku wa dare to dare desu ka?",
+    "qe": "Who are your family members?",
+    "a": "父と母と兄と妹と私です。",
+    "ar": "Chichi to haha to ani to imōto to watashi desu.",
+    "ae": "My father, mother, older brother, younger sister and me."
+  },
+  {
+    "id": 16,
+    "category": "family",
+    "q": "兄弟がいますか。",
+    "qr": "Kyōdai ga imasu ka?",
+    "qe": "Do you have siblings?",
+    "a": "はい、兄と妹がいます。",
+    "ar": "Hai, ani to imōto ga imasu.",
+    "ae": "Yes, I have an older brother and a younger sister."
+  },
+  {
+    "id": 17,
+    "category": "family",
+    "q": "お父さんはおいくつですか。",
+    "qr": "Otōsan wa oikutsu desu ka?",
+    "qe": "How old is your father?",
+    "a": "父は五十二歳です。",
+    "ar": "Chichi wa gojūni-sai desu.",
+    "ae": "My father is 52 years old."
+  },
+  {
+    "id": 18,
+    "category": "family",
+    "q": "お父さんのお仕事は何ですか。",
+    "qr": "Otōsan no oshigoto wa nan desu ka?",
+    "qe": "What does your father do?",
+    "a": "父はエンジニアです。",
+    "ar": "Chichi wa enjinia desu.",
+    "ae": "My father is an engineer."
+  },
+  {
+    "id": 19,
+    "category": "family",
+    "q": "お父さんはどこで働いていますか。",
+    "qr": "Otōsan wa doko de hataraite imasu ka?",
+    "qe": "Where does your father work?",
+    "a": "父はサイバージャヤで働いています。",
+    "ar": "Chichi wa Saibājaya de hataraite imasu.",
+    "ae": "My father works in Cyberjaya."
+  },
+  {
+    "id": 20,
+    "category": "family",
+    "q": "お父さんはタミル語ができますか。",
+    "qr": "Otōsan wa Tamiru-go ga dekimasu ka?",
+    "qe": "Can your father speak Tamil?",
+    "a": "はい、父はタミル語ができます。",
+    "ar": "Hai, chichi wa Tamiru-go ga dekimasu.",
+    "ae": "Yes, my father can speak Tamil."
+  },
+  {
+    "id": 21,
+    "category": "family",
+    "q": "お母さんはおいくつですか。",
+    "qr": "Okāsan wa oikutsu desu ka?",
+    "qe": "How old is your mother?",
+    "a": "母は四十八歳です。",
+    "ar": "Haha wa yonjūhassai desu.",
+    "ae": "My mother is 48 years old."
+  },
+  {
+    "id": 22,
+    "category": "family",
+    "q": "お母さんのお仕事は何ですか。",
+    "qr": "Okāsan no oshigoto wa nan desu ka?",
+    "qe": "What does your mother do?",
+    "a": "母は事務員です。",
+    "ar": "Haha wa jimuin desu.",
+    "ae": "My mother is an administrative worker."
+  },
+  {
+    "id": 23,
+    "category": "family",
+    "q": "お母さんはどこで働いていますか。",
+    "qr": "Okāsan wa doko de hataraite imasu ka?",
+    "qe": "Where does your mother work?",
+    "a": "母はチェラスで働いています。",
+    "ar": "Haha wa Cherasu de hataraite imasu.",
+    "ae": "My mother works in Cheras."
+  },
+  {
+    "id": 24,
+    "category": "family",
+    "q": "お母さんは中国語ができますか。",
+    "qr": "Okāsan wa Chūgokugo ga dekimasu ka?",
+    "qe": "Can your mother speak Chinese?",
+    "a": "いいえ、母は中国語ができません。",
+    "ar": "Iie, haha wa Chūgokugo ga dekimasen.",
+    "ae": "No, my mother cannot speak Chinese."
+  },
+  {
+    "id": 25,
+    "category": "family",
+    "q": "お兄さんはおいくつですか。",
+    "qr": "Onīsan wa oikutsu desu ka?",
+    "qe": "How old is your older brother?",
+    "a": "兄は二十四歳です。",
+    "ar": "Ani wa nijūyon-sai desu.",
+    "ae": "My older brother is 24 years old."
+  },
+  {
+    "id": 26,
+    "category": "family",
+    "q": "お兄さんのお仕事は何ですか。",
+    "qr": "Onīsan no oshigoto wa nan desu ka?",
+    "qe": "What does your older brother do?",
+    "a": "兄はプログラマーです。",
+    "ar": "Ani wa puroguramā desu.",
+    "ae": "My older brother is a programmer."
+  },
+  {
+    "id": 27,
+    "category": "family",
+    "q": "お兄さんはどこで働いていますか。",
+    "qr": "Onīsan wa doko de hataraite imasu ka?",
+    "qe": "Where does your older brother work?",
+    "a": "兄はバンギで働いています。",
+    "ar": "Ani wa Bangi de hataraite imasu.",
+    "ae": "My older brother works in Bangi."
+  },
+  {
+    "id": 28,
+    "category": "family",
+    "q": "お兄さんは中国語ができますか。",
+    "qr": "Onīsan wa Chūgokugo ga dekimasu ka?",
+    "qe": "Can your older brother speak Chinese?",
+    "a": "はい、兄は中国語ができます。",
+    "ar": "Hai, ani wa Chūgokugo ga dekimasu.",
+    "ae": "Yes, my older brother can speak Chinese."
+  },
+  {
+    "id": 29,
+    "category": "family",
+    "q": "妹さんは何歳ですか。",
+    "qr": "Imōto-san wa nan-sai desu ka?",
+    "qe": "How old is your younger sister?",
+    "a": "妹は十九歳です。",
+    "ar": "Imōto wa jūkyū-sai desu.",
+    "ae": "My younger sister is 19 years old."
+  },
+  {
+    "id": 30,
+    "category": "family",
+    "q": "妹さんは学生ですか。",
+    "qr": "Imōto-san wa gakusei desu ka?",
+    "qe": "Is your younger sister a student?",
+    "a": "はい、妹は学生です。",
+    "ar": "Hai, imōto wa gakusei desu.",
+    "ae": "Yes, my younger sister is a student."
+  },
+  {
+    "id": 31,
+    "category": "family",
+    "q": "妹さんはどこの大学の学生ですか。",
+    "qr": "Imōto-san wa doko no daigaku no gakusei desu ka?",
+    "qe": "Which university does your younger sister attend?",
+    "a": "妹はユーエムの学生です。",
+    "ar": "Imōto wa UM no gakusei desu.",
+    "ae": "My younger sister is a UM student."
+  },
+  {
+    "id": 32,
+    "category": "family",
+    "q": "妹さんは中国語ができますか。",
+    "qr": "Imōto-san wa Chūgokugo ga dekimasu ka?",
+    "qe": "Can your younger sister speak Chinese?",
+    "a": "はい、妹は中国語ができます。",
+    "ar": "Hai, imōto wa Chūgokugo ga dekimasu.",
+    "ae": "Yes, my younger sister can speak Chinese."
+  }
+];
+const $=id=>document.getElementById(id);
+const synth=window.speechSynthesis;
+let deck=[],index=0,ratings={},token=0,utterance=null;
+function stop(){token++;if(synth)synth.cancel();utterance=null;}
+function speak(value,rate){
+ stop();const current=token,status=$('oralAudioStatus');
+ if(!synth||!window.SpeechSynthesisUtterance){status.textContent='Speech audio is unavailable in this browser. Try Chrome or Edge with a Japanese voice installed.';return;}
+ const voices=synth.getVoices().filter(v=>/^ja(?:[-_]|$)/i.test(v.lang));
+ if(!voices.length){status.textContent='No Japanese voice is available yet. Wait a moment and press Play question. If this persists, enable a Japanese speech voice in your device settings.';return;}
+ utterance=new window.SpeechSynthesisUtterance(value);utterance.lang='ja-JP';utterance.voice=voices.find(v=>v.localService)||voices[0];utterance.rate=Number(rate);utterance.pitch=1;
+ status.textContent='Preparing audio…';
+ utterance.onstart=()=>{if(token===current)status.textContent='Playing Japanese audio…';};
+ utterance.onend=()=>{if(token===current){status.textContent='Ready. Replay whenever you like.';utterance=null;}};
+ utterance.onerror=()=>{if(token===current){status.textContent='Audio could not play. Press Play to try again, or check your Japanese speech voice.';utterance=null;}};
+ try{synth.speak(utterance);}catch(e){status.textContent='Audio could not play. Please try again.';}
+}
+function mode(oral){
+ if(window.kanaPause)window.kanaPause();stop();$('oralAudioStatus').textContent='';
+ $('writingPanel').hidden=oral;$('oralPanel').hidden=!oral;
+ $('writingTab').setAttribute('aria-pressed',String(!oral));$('oralTab').setAttribute('aria-pressed',String(oral));
+ $('writingTab').className=oral?'secondary':'';$('oralTab').className=oral?'':'secondary';
+}
+$('writingTab').onclick=()=>mode(false);$('oralTab').onclick=()=>mode(true);
+function toggle(button,panel,shown,hidden){const visible=$(panel).hidden;$(panel).hidden=!visible;$(button).textContent=visible?shown:hidden;$(button).setAttribute('aria-expanded',String(visible));}
+$('oralShowJapanese').onclick=()=>toggle('oralShowJapanese','oralQuestionJapanese','Hide Japanese & romaji','Show Japanese & romaji');
+$('oralShowMeaning').onclick=()=>toggle('oralShowMeaning','oralQuestionMeaning','Hide English meaning','Show English meaning');
+function render(){
+ stop();const c=deck[index];$('oralSession').hidden=false;$('oralComplete').hidden=true;
+ $('oralPosition').textContent=`Question ${index+1} of ${deck.length}`;$('oralCategoryLabel').textContent=c.category==='self'?'About me':'Family';$('oralProgress').style.width=`${(index+1)/deck.length*100}%`;
+ for(const id of ['oralQuestionJapanese','oralQuestionMeaning','oralAnswer'])$(id).hidden=true;
+ $('oralShowJapanese').textContent='Show Japanese & romaji';$('oralShowMeaning').textContent='Show English meaning';
+ for(const id of ['oralShowJapanese','oralShowMeaning','oralReveal'])$(id).setAttribute('aria-expanded','false');
+ $('oralReveal').hidden=false;$('oralQ').textContent=c.q;$('oralQR').textContent=c.qr;$('oralQuestionMeaning').textContent=c.qe;
+ $('oralA').textContent=c.a;$('oralAR').textContent=c.ar;$('oralAE').textContent=c.ae;
+ $('oralPrevious').disabled=index===0;$('oralNext').textContent=index===deck.length-1?'Finish round':'Next question';updateRating();
+ speak(c.q,$('oralRate').value);
+}
+function begin(cards){deck=[...cards];if($('oralOrder').value==='shuffle')for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}index=0;ratings={};render();}
+$('oralStart').onclick=()=>begin(CARDS.filter(c=>$('oralCategory').value==='all'||c.category===$('oralCategory').value));
+$('oralRestart').onclick=()=>$('oralStart').click();
+$('oralPlay').onclick=()=>speak(deck[index].q,$('oralRate').value);$('oralSlow').onclick=()=>speak(deck[index].q,0.65);
+$('oralPlayAnswer').onclick=()=>speak(deck[index].a,$('oralRate').value);$('oralSlowAnswer').onclick=()=>speak(deck[index].a,0.65);
+$('oralReveal').onclick=()=>{stop();$('oralAudioStatus').textContent='Compare your answer, then listen to the model.';$('oralAnswer').hidden=false;$('oralReveal').hidden=true;$('oralReveal').setAttribute('aria-expanded','true');$('oralPlayAnswer').focus();};
+function updateRating(){$('oralGood').setAttribute('aria-pressed',String(ratings[deck[index].id]==='good'));$('oralAgain').setAttribute('aria-pressed',String(ratings[deck[index].id]==='again'));}
+$('oralGood').onclick=()=>{ratings[deck[index].id]='good';updateRating();};$('oralAgain').onclick=()=>{ratings[deck[index].id]='again';updateRating();};
+$('oralPrevious').onclick=()=>{if(index>0){index--;render();}};
+$('oralNext').onclick=()=>{if(index<deck.length-1){index++;render();return;}stop();$('oralAudioStatus').textContent='';$('oralSession').hidden=true;$('oralComplete').hidden=false;const good=Object.values(ratings).filter(v=>v==='good').length,again=Object.values(ratings).filter(v=>v==='again').length;$('oralSummary').textContent=`${deck.length} questions · ${good} marked “Got it” · ${again} to practise again · ${deck.length-good-again} unmarked`;$('oralRetry').hidden=!again;};
+$('oralRetry').onclick=()=>{const missed=deck.filter(c=>ratings[c.id]==='again');if(missed.length)begin(missed);};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+if(synth){synth.getVoices();synth.addEventListener?.('voiceschanged',()=>{if(synth.getVoices().some(v=>/^ja(?:[-_]|$)/i.test(v.lang))&&$('oralAudioStatus').textContent.startsWith('No Japanese'))$('oralAudioStatus').textContent='Japanese voice is ready. Press Play question.';});}
+})();
+</script></body></html>
+
+

@@ -1,0 +1,332 @@
+[
+  {
+    "id": 0,
+    "category": "self",
+    "q": "自己紹介をお願いします。",
+    "qr": "Jiko shōkai o onegaishimasu.",
+    "qe": "Please introduce yourself.",
+    "a": "はじめまして。私はケシーカです。カジャンから来ました。私は二十二歳です。どうぞよろしくお願いします。",
+    "ar": "Hajimemashite. Watashi wa Kesheeka desu. Kajan kara kimashita. Watashi wa nijūni-sai desu. Dōzo yoroshiku onegaishimasu.",
+    "ae": "Nice to meet you. I’m Kesheeka. I’m from Kajang. I’m 22 years old. Pleased to meet you."
+  },
+  {
+    "id": 1,
+    "category": "self",
+    "q": "お名前は何ですか。",
+    "qr": "Onamae wa nan desu ka?",
+    "qe": "What is your name?",
+    "a": "私はケシーカです。",
+    "ar": "Watashi wa Kesheeka desu.",
+    "ae": "I’m Kesheeka."
+  },
+  {
+    "id": 2,
+    "category": "self",
+    "q": "どこから来ましたか。",
+    "qr": "Doko kara kimashita ka?",
+    "qe": "Where are you from?",
+    "a": "カジャンから来ました。",
+    "ar": "Kajan kara kimashita.",
+    "ae": "I’m from Kajang."
+  },
+  {
+    "id": 3,
+    "category": "self",
+    "q": "何歳ですか。",
+    "qr": "Nan-sai desu ka?",
+    "qe": "How old are you?",
+    "a": "二十二歳です。",
+    "ar": "Nijūni-sai desu.",
+    "ae": "I’m 22 years old."
+  },
+  {
+    "id": 4,
+    "category": "self",
+    "q": "趣味は何ですか。",
+    "qr": "Shumi wa nan desu ka?",
+    "qe": "What are your hobbies?",
+    "a": "私の趣味はダンスとカラオケです。",
+    "ar": "Watashi no shumi wa dansu to karaoke desu.",
+    "ae": "My hobbies are dancing and karaoke."
+  },
+  {
+    "category": "self",
+    "q": "どんな歌が好きですか。",
+    "qr": "Donna uta ga suki desu ka?",
+    "qe": "What kind of songs do you like?",
+    "a": "私は英語の歌が好きです。",
+    "ar": "Watashi wa eigo no uta ga suki desu.",
+    "ae": "I like English songs.",
+    "id": 5
+  },
+  {
+    "category": "self",
+    "q": "好きな歌は何ですか。",
+    "qr": "Suki na uta wa nan desu ka?",
+    "qe": "What is your favourite song?",
+    "a": "私はファウジアの「Unethical」が好きです。",
+    "ar": "Watashi wa Faouzia no “Unethical” ga suki desu.",
+    "ae": "I like “Unethical” by Faouzia.",
+    "id": 6
+  },
+  {
+    "id": 7,
+    "category": "self",
+    "q": "学生ですか。",
+    "qr": "Gakusei desu ka?",
+    "qe": "Are you a student?",
+    "a": "はい、私は学生です。",
+    "ar": "Hai, watashi wa gakusei desu.",
+    "ae": "Yes, I’m a student."
+  },
+  {
+    "id": 8,
+    "category": "self",
+    "q": "どこの大学の学生ですか。",
+    "qr": "Doko no daigaku no gakusei desu ka?",
+    "qe": "Which university do you attend?",
+    "a": "私はユーピーエムの学生です。",
+    "ar": "Watashi wa UPM no gakusei desu.",
+    "ae": "I’m a UPM student."
+  },
+  {
+    "id": 9,
+    "category": "self",
+    "q": "何を勉強していますか。",
+    "qr": "Nani o benkyō shite imasu ka?",
+    "qe": "What do you study?",
+    "a": "私はコンピューターサイエンスを学んでいます。",
+    "ar": "Watashi wa konpyūtā saiensu o manande imasu.",
+    "ae": "I’m studying computer science."
+  },
+  {
+    "id": 10,
+    "category": "self",
+    "q": "タミル語を話せますか。",
+    "qr": "Tamiru-go o hanasemasu ka?",
+    "qe": "Can you speak Tamil?",
+    "a": "いいえ、私はタミル語を話せません。",
+    "ar": "Iie, watashi wa Tamiru-go o hanasemasen.",
+    "ae": "No, I can’t speak Tamil."
+  },
+  {
+    "id": 11,
+    "category": "self",
+    "q": "中国語を話せますか。",
+    "qr": "Chūgokugo o hanasemasu ka?",
+    "qe": "Can you speak Chinese?",
+    "a": "はい、私は中国語を話せます。",
+    "ar": "Hai, watashi wa Chūgokugo o hanasemasu.",
+    "ae": "Yes, I can speak Chinese."
+  },
+  {
+    "id": 12,
+    "category": "self",
+    "q": "今、どこに住んでいますか。",
+    "qr": "Ima, doko ni sunde imasu ka?",
+    "qe": "Where do you currently live?",
+    "a": "私は今、両親と一緒にカジャンに住んでいます。",
+    "ar": "Watashi wa ima, ryōshin to issho ni Kajan ni sunde imasu.",
+    "ae": "I currently live in Kajang with my parents."
+  },
+  {
+    "id": 13,
+    "category": "self",
+    "q": "誰と住んでいますか。",
+    "qr": "Dare to sunde imasu ka?",
+    "qe": "Who do you live with?",
+    "a": "私は両親と住んでいます。",
+    "ar": "Watashi wa ryōshin to sunde imasu.",
+    "ae": "I live with my parents."
+  },
+  {
+    "id": 14,
+    "category": "family",
+    "q": "ご家族は何人ですか。",
+    "qr": "Gokazoku wa nan-nin desu ka?",
+    "qe": "How many people are in your family?",
+    "a": "私の家族は五人です。",
+    "ar": "Watashi no kazoku wa go-nin desu.",
+    "ae": "There are five people in my family."
+  },
+  {
+    "id": 15,
+    "category": "family",
+    "q": "ご家族は誰と誰ですか。",
+    "qr": "Gokazoku wa dare to dare desu ka?",
+    "qe": "Who are your family members?",
+    "a": "父と母と兄と妹と私です。",
+    "ar": "Chichi to haha to ani to imōto to watashi desu.",
+    "ae": "My father, mother, older brother, younger sister and me."
+  },
+  {
+    "id": 16,
+    "category": "family",
+    "q": "兄弟がいますか。",
+    "qr": "Kyōdai ga imasu ka?",
+    "qe": "Do you have siblings?",
+    "a": "はい、兄と妹がいます。",
+    "ar": "Hai, ani to imōto ga imasu.",
+    "ae": "Yes, I have an older brother and a younger sister."
+  },
+  {
+    "id": 17,
+    "category": "family",
+    "q": "お父さんはおいくつですか。",
+    "qr": "Otōsan wa oikutsu desu ka?",
+    "qe": "How old is your father?",
+    "a": "父は五十二歳です。",
+    "ar": "Chichi wa gojūni-sai desu.",
+    "ae": "My father is 52 years old."
+  },
+  {
+    "id": 18,
+    "category": "family",
+    "q": "お父さんのお仕事は何ですか。",
+    "qr": "Otōsan no oshigoto wa nan desu ka?",
+    "qe": "What does your father do?",
+    "a": "父はエンジニアです。",
+    "ar": "Chichi wa enjinia desu.",
+    "ae": "My father is an engineer."
+  },
+  {
+    "id": 19,
+    "category": "family",
+    "q": "お父さんはどこで働いていますか。",
+    "qr": "Otōsan wa doko de hataraite imasu ka?",
+    "qe": "Where does your father work?",
+    "a": "父はサイバージャヤで働いています。",
+    "ar": "Chichi wa Saibājaya de hataraite imasu.",
+    "ae": "My father works in Cyberjaya."
+  },
+  {
+    "id": 20,
+    "category": "family",
+    "q": "お父さんはタミル語ができますか。",
+    "qr": "Otōsan wa Tamiru-go ga dekimasu ka?",
+    "qe": "Can your father speak Tamil?",
+    "a": "はい、父はタミル語ができます。",
+    "ar": "Hai, chichi wa Tamiru-go ga dekimasu.",
+    "ae": "Yes, my father can speak Tamil."
+  },
+  {
+    "id": 21,
+    "category": "family",
+    "q": "お母さんはおいくつですか。",
+    "qr": "Okāsan wa oikutsu desu ka?",
+    "qe": "How old is your mother?",
+    "a": "母は四十八歳です。",
+    "ar": "Haha wa yonjūhassai desu.",
+    "ae": "My mother is 48 years old."
+  },
+  {
+    "id": 22,
+    "category": "family",
+    "q": "お母さんのお仕事は何ですか。",
+    "qr": "Okāsan no oshigoto wa nan desu ka?",
+    "qe": "What does your mother do?",
+    "a": "母は事務員です。",
+    "ar": "Haha wa jimuin desu.",
+    "ae": "My mother is an administrative worker."
+  },
+  {
+    "id": 23,
+    "category": "family",
+    "q": "お母さんはどこで働いていますか。",
+    "qr": "Okāsan wa doko de hataraite imasu ka?",
+    "qe": "Where does your mother work?",
+    "a": "母はチェラスで働いています。",
+    "ar": "Haha wa Cherasu de hataraite imasu.",
+    "ae": "My mother works in Cheras."
+  },
+  {
+    "id": 24,
+    "category": "family",
+    "q": "お母さんは中国語ができますか。",
+    "qr": "Okāsan wa Chūgokugo ga dekimasu ka?",
+    "qe": "Can your mother speak Chinese?",
+    "a": "いいえ、母は中国語ができません。",
+    "ar": "Iie, haha wa Chūgokugo ga dekimasen.",
+    "ae": "No, my mother cannot speak Chinese."
+  },
+  {
+    "id": 25,
+    "category": "family",
+    "q": "お兄さんはおいくつですか。",
+    "qr": "Onīsan wa oikutsu desu ka?",
+    "qe": "How old is your older brother?",
+    "a": "兄は二十四歳です。",
+    "ar": "Ani wa nijūyon-sai desu.",
+    "ae": "My older brother is 24 years old."
+  },
+  {
+    "id": 26,
+    "category": "family",
+    "q": "お兄さんのお仕事は何ですか。",
+    "qr": "Onīsan no oshigoto wa nan desu ka?",
+    "qe": "What does your older brother do?",
+    "a": "兄はプログラマーです。",
+    "ar": "Ani wa puroguramā desu.",
+    "ae": "My older brother is a programmer."
+  },
+  {
+    "id": 27,
+    "category": "family",
+    "q": "お兄さんはどこで働いていますか。",
+    "qr": "Onīsan wa doko de hataraite imasu ka?",
+    "qe": "Where does your older brother work?",
+    "a": "兄はバンギで働いています。",
+    "ar": "Ani wa Bangi de hataraite imasu.",
+    "ae": "My older brother works in Bangi."
+  },
+  {
+    "id": 28,
+    "category": "family",
+    "q": "お兄さんは中国語ができますか。",
+    "qr": "Onīsan wa Chūgokugo ga dekimasu ka?",
+    "qe": "Can your older brother speak Chinese?",
+    "a": "はい、兄は中国語ができます。",
+    "ar": "Hai, ani wa Chūgokugo ga dekimasu.",
+    "ae": "Yes, my older brother can speak Chinese."
+  },
+  {
+    "id": 29,
+    "category": "family",
+    "q": "妹さんは何歳ですか。",
+    "qr": "Imōto-san wa nan-sai desu ka?",
+    "qe": "How old is your younger sister?",
+    "a": "妹は十九歳です。",
+    "ar": "Imōto wa jūkyū-sai desu.",
+    "ae": "My younger sister is 19 years old."
+  },
+  {
+    "id": 30,
+    "category": "family",
+    "q": "妹さんは学生ですか。",
+    "qr": "Imōto-san wa gakusei desu ka?",
+    "qe": "Is your younger sister a student?",
+    "a": "はい、妹は学生です。",
+    "ar": "Hai, imōto wa gakusei desu.",
+    "ae": "Yes, my younger sister is a student."
+  },
+  {
+    "id": 31,
+    "category": "family",
+    "q": "妹さんはどこの大学の学生ですか。",
+    "qr": "Imōto-san wa doko no daigaku no gakusei desu ka?",
+    "qe": "Which university does your younger sister attend?",
+    "a": "妹はユーエムの学生です。",
+    "ar": "Imōto wa UM no gakusei desu.",
+    "ae": "My younger sister is a UM student."
+  },
+  {
+    "id": 32,
+    "category": "family",
+    "q": "妹さんは中国語ができますか。",
+    "qr": "Imōto-san wa Chūgokugo ga dekimasu ka?",
+    "qe": "Can your younger sister speak Chinese?",
+    "a": "はい、妹は中国語ができます。",
+    "ar": "Hai, imōto wa Chūgokugo ga dekimasu.",
+    "ae": "Yes, my younger sister can speak Chinese."
+  }
+]

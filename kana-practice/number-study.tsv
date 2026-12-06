@@ -1,0 +1,109 @@
+numbers	Number (assigned number, e.g. phone number)	ばんごう	bangou|bangō
+numbers	Numerals / numbers in general	すうじ	suuji|sūji
+numbers	0	ゼロ	zero
+numbers	1	いち	ichi
+numbers	2	に	ni
+numbers	3	さん	san
+numbers	4 (use yon)	よん	yon
+numbers	5	ご	go
+numbers	6	ろく	roku
+numbers	7 (use nana)	なな	nana
+numbers	8	はち	hachi
+numbers	9 (use kyuu)	きゅう	kyuu|kyū
+numbers	10	じゅう	juu|jū
+numbers	11	じゅういち	juuichi|jūichi
+numbers	12	じゅうに	juuni|jūni
+numbers	13	じゅうさん	juusan|jūsan
+numbers	14 (use yon)	じゅうよん	juuyon|jūyon
+numbers	15	じゅうご	juugo|jūgo
+numbers	16	じゅうろく	juuroku|jūroku
+numbers	17 (use nana)	じゅうなな	juunana|jūnana
+numbers	18	じゅうはち	juuhachi|jūhachi
+numbers	19 (use kyuu)	じゅうきゅう	juukyuu|jūkyū
+numbers	20	にじゅう	nijuu|nijū
+numbers	21	にじゅういち	nijuuichi|nijūichi
+numbers	22	にじゅうに	nijuuni|nijūni
+numbers	23	にじゅうさん	nijuusan|nijūsan
+numbers	24 (use yon)	にじゅうよん	nijuuyon|nijūyon
+numbers	25	にじゅうご	nijuugo|nijūgo
+numbers	30	さんじゅう	sanjuu|sanjū
+numbers	40	よんじゅう	yonjuu|yonjū
+numbers	50	ごじゅう	gojuu|gojū
+numbers	60	ろくじゅう	rokujuu|rokujū
+numbers	70 (use nana)	ななじゅう	nanajuu|nanajū
+numbers	80	はちじゅう	hachijuu|hachijū
+numbers	90	きゅうじゅう	kyuujuu|kyūjū
+numbers	99	きゅうじゅうきゅう	kyuujuukyuu|kyūjūkyū
+numbers	100	ひゃく	hyaku
+numbers	101	ひゃくいち	hyakuichi
+numbers	120	ひゃくにじゅう	hyakunijuu|hyakunijū
+numbers	194	ひゃくきゅうじゅうよん	hyakukyuujuuyon|hyakukyūjūyon
+numbers	200	にひゃく	nihyaku
+numbers	205	にひゃくご	nihyakugo
+numbers	300	さんびゃく	sanbyaku
+numbers	370	さんびゃくななじゅう	sanbyakunanajuu|sanbyakunanajū
+numbers	411	よんひゃくじゅういち	yonhyakujuuichi|yonhyakujūichi
+numbers	569	ごひゃくろくじゅうきゅう	gohyakurokujuukyuu|gohyakurokujūkyū
+numbers	600	ろっぴゃく	roppyaku
+numbers	702	ななひゃくに	nanahyakuni
+numbers	800	はっぴゃく	happyaku
+numbers	986	きゅうひゃくはちじゅうろく	kyuuhyakuhachijuuroku|kyūhyakuhachijūroku
+numbers	1,000	せん	sen
+numbers	1,001	せんいち	senichi|sen'ichi
+numbers	2,020	にせんにじゅう	nisennijuu|nisennijū
+numbers	3,000	さんぜん	sanzen
+numbers	3,300	さんぜんさんびゃく	sanzensanbyaku
+numbers	4,019	よんせんじゅうきゅう	yonsenjuukyuu|yonsenjūkyū
+numbers	5,140	ごせんひゃくよんじゅう	gosenhyakuyonjuu|gosenhyakuyonjū
+numbers	6,600	ろくせんろっぴゃく	rokusenroppyaku
+numbers	7,251	ななせんにひゃくごじゅういち	nanasennihyakugojuuichi|nanasennihyakugojūichi
+numbers	8,000	はっせん	hassen
+numbers	9,007	きゅうせんなな	kyuusennana|kyūsennana
+numbers	10,000	いちまん	ichiman
+currency	10,000 yen	いちまんえん	ichiman en
+currency	5,000 yen	ごせんえん	gosen en
+currency	1,000 yen	せんえん	sen en
+currency	500 yen	ごひゃくえん	gohyaku en
+currency	100 yen	ひゃくえん	hyaku en
+currency	50 yen	ごじゅうえん	gojuu en|gojū en
+currency	10 yen	じゅうえん	juu en|jū en
+currency	5 yen	ごえん	go en
+currency	1 yen	いちえん	ichi en
+counters	One thing (general counter)	ひとつ	hitotsu
+counters	Two things (general counter)	ふたつ	futatsu
+counters	Three things (general counter)	みっつ	mittsu
+counters	Four things (general counter)	よっつ	yottsu
+counters	Five things (general counter)	いつつ	itsutsu
+counters	Six things (general counter)	むっつ	muttsu
+counters	Seven things (general counter)	ななつ	nanatsu
+counters	Eight things (general counter)	やっつ	yattsu
+counters	Nine things (general counter)	ここのつ	kokonotsu
+counters	Ten things (general counter)	とお	too|tō
+counters	How many things?	いくつ	ikutsu
+counters	Counter for people (suffix)	にん	nin
+counters	One person	ひとり	hitori
+counters	Two people	ふたり	futari
+counters	Three people	さんにん	sannin
+counters	Four people	よにん	yonin
+counters	Five people	ごにん	gonin
+counters	Counter for thin, flat items (suffix)	まい	mai
+counters	Counter for machines / vehicles (suffix)	だい	dai
+ages	Age counter (years old; suffix)	さい	sai
+ages	1 year old	いっさい	issai
+ages	2 years old	にさい	nisai
+ages	3 years old	さんさい	sansai
+ages	4 years old	よんさい	yonsai
+ages	5 years old	ごさい	gosai
+ages	6 years old	ろくさい	rokusai
+ages	7 years old	ななさい	nanasai
+ages	8 years old	はっさい	hassai
+ages	9 years old	きゅうさい	kyuusai|kyūsai
+ages	10 years old	じゅっさい	jussai|jissai
+ages	20 years old (special reading)	はたち	hatachi
+grammar	Topic marker (particle, pronounced wa)	は	wa
+grammar	Also / too (particle)	も	mo
+grammar	Possession / belonging (particle)	の	no
+grammar	How old are you? (using nansai)	なんさいですか	nansai desu ka
+grammar	How old are you? (polite, using oikutsu)	おいくつですか	oikutsu desu ka
+grammar	How many people?	なんにん	nannin|nan-nin
+grammar	What nationality?	なにじん	nanijin|nani-jin
